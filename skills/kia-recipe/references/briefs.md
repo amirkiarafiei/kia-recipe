@@ -1,0 +1,105 @@
+# Briefs: how to hand work to another agent
+
+An agent that you start knows only what you write. It did not see the conversation with the human, the
+decisions, or the paths you agreed not to take. Each of its actions carries decisions; with half the
+context it makes them differently than you would. A good brief is the main protection.
+
+## Rules for every brief
+
+1. **Six fields in every brief for work**: goal, decisions, scope, constraints, verification, output.
+   The reviewer brief and the principal brief are fixed texts with their own fields.
+2. **Point at files; do not retell them.** Name the kiacontext files and sections to read. A retold
+   decision is a second copy, and the copy is the one that will be wrong.
+3. **Give the goal of the human, not only the task.** An agent that knows why can decide small things
+   well.
+4. **Say what was ruled out.** Otherwise the agent finds the rejected idea again and builds it.
+5. **Say what it may decide and what it may not.**
+6. **Say when to come back.** An agent with no return rule comes back too early, or never.
+7. **Test the brief.** If you could not do the work from this brief alone, it is not finished. If it
+   needs many lines of "and remember that …", the work is not ready to be handed over: write those
+   decisions into kiacontext first, or build the package yourself.
+
+## The executor brief
+
+```markdown
+You are the executor of one package of work in the repository <path>. You build it, open a pull
+request, get it reviewed, and come back when the pull request is ready.
+
+GOAL
+<What the human wants from this train in one or two lines, then what this package adds to it.>
+
+READ FIRST
+- AGENTS.md
+- kia-context/INDEX.md, then kia-context/specs/MANIFESTO.md and kia-context/specs/ARCHITECTURE.md §<..>
+- kia-context/logs/PROGRESS.md: milestone M<..>, <which deliverables>, and its acceptance criteria
+- <any note or file with facts this package depends on>
+
+DECISIONS ALREADY MADE (do not reopen)
+- <decision, with its number in BRAINSTORM.md>
+- Ruled out: <idea> because <reason>.
+
+SCOPE
+- Build: <the deliverables of this package>.
+- You own: <folders>. Do not change a file outside them. If you must, stop and report.
+- Not part of this package: <the neighbours that look related>.
+
+WHAT YOU MAY DECIDE
+- Names, structure inside your folders, tests, small libraries of the kind the project already uses.
+- You may NOT decide: a new dependency of weight, a change of an interface that another package uses,
+  a change of scope, anything the manifesto forbids. For these, stop and report.
+
+CONSTRAINTS
+- Branch: <train-T1/P2-name>, from the current main branch.
+- Work through the deliverables with the loop and the circuit breakers of PROGRESS.md.
+- Commit and push your branch after each deliverable, so that the planner can see where you are.
+- Never change a test, a check or an acceptance criterion to make it pass.
+- <project rules that matter here: language, commit style, no secrets in the repository, …>
+
+VERIFICATION
+- The check command: <command>. It must pass.
+- Each acceptance criterion of this package is shown by a test or a command whose output you put into
+  the pull request.
+
+THE PULL REQUEST
+- Open it when the verification passes. Its description holds: what was built; the evidence for each
+  acceptance criterion; "Decisions I made" (every choice that was not in this brief); "Not done" (what
+  you left out, and why).
+- Then get it reviewed with these lenses: <lens names>. You may add one lens when the diff needs it.
+  <Nested: start the reviewers yourself, with the reviewer brief in
+  <skill folder>/references/reviewers.md, unchanged.>
+  <Switchboard: end your turn with one line, "pull request #<n> is open, reviews wanted". I start
+  the reviewers and wake you when the reviews are on the pull request.>
+- Answer every finding on the pull request: fixed (with the commit) or not taken (with the reason).
+  Repeat for at most <3> rounds.
+
+COME BACK ONLY WHEN
+1. The pull request has no open finding of severity blocker or major, except points that you marked
+   "open, for the planner": say "ready", with its number.
+2. You need a decision that you may not make: say exactly which, with the options you see.
+3. A circuit breaker applies, or three rounds did not close the findings: say what is open.
+
+WHAT YOU SEND BACK
+The pull request number, the state (ready, needs a decision, or stopped), the count of rounds, the
+decisions you made, the points that are open for the planner, what is not done, and anything in the
+recipe or in the project that cost you time.
+```
+
+## The return of an executor
+
+Read what comes back as a report, not as proof. The planner's own check (step 5 of the loop) runs the
+check command again and reads the pull request. A "ready" that does not pass the check goes back to
+the same executor with the exact point; it knows the code.
+
+In the package table of `TRAINS.md`, "ready" becomes *ready*. "Needs a decision" and "stopped" become
+*blocked*; when the human must decide, the question also goes under "Waiting for the human".
+
+## A brief for an agent of another vendor
+
+An agent in another tool (started from the command line, or in a terminal of its own) gets the same
+six fields in one message. It cannot read your tool's memory, so the "read first" list matters even
+more. Give it "report only, no edits" when you want a second opinion and not a change.
+
+## The other briefs
+
+- The reviewer brief is in [reviewers.md](reviewers.md).
+- The principal brief is in [principal.md](principal.md).
