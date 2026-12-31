@@ -17,39 +17,40 @@ context it makes them differently than you would. A good brief is the main prote
 6. **Say when to come back.** An agent with no return rule comes back too early, or never.
 7. **Test the brief.** If you could not do the work from this brief alone, it is not finished. If it
    needs many lines of "and remember that …", the work is not ready to be handed over: write those
-   decisions into kiacontext first, or build the package yourself.
+   decisions into kiacontext first, or build the milestone yourself.
 
 ## The executor brief
 
 ```markdown
-You are the executor of one package of work in the repository <path>. You build it, open a pull
-request, get it reviewed, and come back when the pull request is ready.
+You are the executor of milestone M<..> in the repository <path>. You build the whole milestone, open
+a pull request, get it reviewed, and come back when the pull request is ready.
+<If more than one milestone goes into this pull request, name all of them, here and below.>
 
 GOAL
-<What the human wants from this train in one or two lines, then what this package adds to it.>
+<What the human wants from this train in one or two lines, then what this milestone adds to it.>
 
 READ FIRST
 - AGENTS.md
 - kia-context/INDEX.md, then kia-context/specs/MANIFESTO.md and kia-context/specs/ARCHITECTURE.md §<..>
-- kia-context/logs/PROGRESS.md: milestone M<..>, <which deliverables>, and its acceptance criteria
-- <any note or file with facts this package depends on>
+- kia-context/logs/PROGRESS.md: milestone M<..>, all its deliverables and its acceptance criteria
+- <any note or file with facts this milestone depends on>
 
 DECISIONS ALREADY MADE (do not reopen)
 - <decision, with its number in BRAINSTORM.md>
 - Ruled out: <idea> because <reason>.
 
 SCOPE
-- Build: <the deliverables of this package>.
+- Build: milestone M<..> as a whole, every deliverable.
 - You own: <folders>. Do not change a file outside them. If you must, stop and report.
-- Not part of this package: <the neighbours that look related>.
+- Not part of this milestone: <the neighbours that look related>.
 
 WHAT YOU MAY DECIDE
 - Names, structure inside your folders, tests, small libraries of the kind the project already uses.
-- You may NOT decide: a new dependency of weight, a change of an interface that another package uses,
-  a change of scope, anything the manifesto forbids. For these, stop and report.
+- You may NOT decide: a new dependency of weight, a change of an interface that another milestone or
+  lane uses, a change of scope, anything the manifesto forbids. For these, stop and report.
 
 CONSTRAINTS
-- Branch: <train-T1/P2-name>, from the current main branch.
+- Branch: <train-T1/M6-name>, from the current main branch.
 - Work through the deliverables with the loop and the circuit breakers of PROGRESS.md.
 - Commit and push your branch after each deliverable, so that the planner can see where you are.
 - Never change a test, a check or an acceptance criterion to make it pass.
@@ -57,7 +58,7 @@ CONSTRAINTS
 
 VERIFICATION
 - The check command: <command>. It must pass.
-- Each acceptance criterion of this package is shown by a test or a command whose output you put into
+- Each acceptance criterion of this milestone is shown by a test or a command whose output you put into
   the pull request.
 
 THE PULL REQUEST
@@ -70,7 +71,7 @@ THE PULL REQUEST
   <Switchboard: end your turn with one line, "pull request #<n> is open, reviews wanted". I start
   the reviewers and wake you when the reviews are on the pull request.>
 - Answer every finding on the pull request: fixed (with the commit) or not taken (with the reason).
-  Repeat for at most <3> rounds.
+  Repeat as long as it is needed. After <3> rounds with a blocker or a major still open, report.
 
 COME BACK ONLY WHEN
 1. The pull request has no open finding of severity blocker or major, except points that you marked
@@ -90,7 +91,7 @@ Read what comes back as a report, not as proof. The planner's own check (step 5 
 check command again and reads the pull request. A "ready" that does not pass the check goes back to
 the same executor with the exact point; it knows the code.
 
-In the package table of `TRAINS.md`, "ready" becomes *ready*. "Needs a decision" and "stopped" become
+In the milestone table of `TRAINS.md`, "ready" becomes *ready*. "Needs a decision" and "stopped" become
 *blocked*; when the human must decide, the question also goes under "Waiting for the human".
 
 ## A brief for an agent of another vendor

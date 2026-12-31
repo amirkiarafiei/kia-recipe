@@ -13,11 +13,13 @@ continues until all of it is done, without a new prompt from you for every step.
 |---|---|---|
 | **Human** | You | Plans the milestones, approves the setup, approves each change of the recipe |
 | **Planner** | The agent you talk to | Proposes the setup, builds or briefs, checks and merges every pull request |
-| **Executor** | The planner itself, or a subagent for each lane | Builds one package and opens the pull request |
-| **Reviewers** | Small agents, one lens each | Review the pull request with the executor, in up to three rounds |
+| **Executor** | The planner itself, or a subagent for each lane | Builds a whole milestone and opens the pull request |
+| **Reviewers** | Small agents, one lens each | Review the pull request with the executor, in as many rounds as it needs |
 | **Principal** | A free agent with no task | Walks around, finds blockers and waste, reports to the planner only |
 
-A **train** is a group of milestones that are planned together and executed in one loop.
+A **train** is a group of milestones that are planned together and executed in one loop. A
+**milestone** is built as a whole and is never split. A pull request holds one milestone, or more
+than one whole milestone.
 
 ## Three setups
 

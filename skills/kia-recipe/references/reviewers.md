@@ -9,7 +9,7 @@ join the small ones.
 
 | The pull request | Reviewers |
 |---|---|
-| Small and routine | 2: `acceptance` and `verifier` |
+| Routine, with little risk | 2: `acceptance` and `verifier` |
 | Normal | 3 to 5: `acceptance`, `verifier`, and the lenses that fit what the diff touches |
 | Hard or risky (security, money, data that cannot be made again, a core interface) | 1 or 2 reviewers on the middle model at high effort, each with two or three related lenses, plus the small `verifier` |
 
@@ -30,19 +30,19 @@ join the small ones.
 | `verifier` (systematic debugger) | Does it really work when I run it? | Runs the check command and the steps of each criterion; tries the failure cases; reports what it ran and what came out | Always |
 | `bug-hunter` | Where does this break? | Edge cases, empty and huge inputs, error paths, races, retries, time, state that is left behind | New logic |
 | `security` (security engineer) | How would I attack this? | Input from outside, sign-in and rights, secrets, paths and commands built from data, what a log shows, the wall between tenants | Anything that takes input, stores a secret, or checks a right |
-| `architecture` (system architect) | Does this fit the system as it was decided? | `ARCHITECTURE.md`, boundaries between packages, new dependencies and their direction, a decision made silently | A new module, a new dependency, a change across packages |
+| `architecture` (system architect) | Does this fit the system as it was decided? | `ARCHITECTURE.md`, boundaries between modules, new dependencies and their direction, a decision made silently | A new module, a new dependency, a change across modules |
 | `design` (software designer) | Will the next person understand and change this easily? | Names, size of functions and classes, one class that does everything, duplication, dead code, needless parts | Larger changes of code structure |
 | `simplifier` | What can be deleted? | Code, options, layers and abstractions that the milestone does not need | A pull request that feels bigger than its task |
 | `tests` (test engineer) | Would these tests fail if the code were wrong? | Tests that assert nothing, tests of the mock, missing failure cases, criteria with no test | New tests, or a criterion that is shown only by a claim |
 | `data` (database engineer) | Is the data safe and right? | Schema and migrations, transactions, indexes, a migration that cannot be undone, rows of another tenant | A schema change, a migration, a new query path |
-| `interface-contract` | Do the two sides still agree? | Types, routes, events and file formats that another package or lane uses | A change of anything shared between packages or lanes |
+| `interface-contract` | Do the two sides still agree? | Types, routes, events and file formats that another module or lane uses | A change of anything shared between modules or lanes |
 | `operations` (operations engineer) | Can this be run, watched and rolled back? | Configuration, secrets, start and stop, logs, health checks, the deploy path, what happens at a restart | Deploy files, configuration, background jobs |
 | `performance` | What happens with a thousand times more? | Loops over growing data, queries in loops, memory that grows, blocking calls, missing limits | Hot paths, large inputs, anything with a limit in its criteria |
 | `ux` (interface reviewer with a browser) | Can a person use this screen? | Opens the page in a browser: the main path, empty and error states, a narrow screen, the keyboard, the design tokens | Any change that a user sees |
 | `newcomer` (non-technical user) | Do I understand this without help? | The words on the screen, error messages, the README, the first steps of a new user | User-facing text, documents, a first-run flow |
 | `accessibility` | Can everyone use it? | Contrast, focus order, labels, keyboard use, text size | New screens and components |
-| `context-keeper` | Are the project's own documents still true? | kiacontext: a decision that is not recorded, a spec that the code moved past, a rule of the manifesto that is bent | A package that changed behaviour or made decisions |
-| `dependencies` | Should we take this in? | New packages: who maintains them, the license, the size, a known problem, a lighter way | A new dependency |
+| `context-keeper` | Are the project's own documents still true? | kiacontext: a decision that is not recorded, a spec that the code moved past, a rule of the manifesto that is bent | A pull request that changed behaviour or made decisions |
+| `dependencies` | Should we take this in? | New libraries: who maintains them, the license, the size, a known problem, a lighter way | A new dependency |
 
 ## What every reviewer must do
 
@@ -68,7 +68,8 @@ join the small ones.
 3. **Round 2.** Only the reviewers with a blocker or a major look again, and only at their own
    findings and at what the fixes changed. Use the same reviewer session when it still exists; it
    knows what it meant.
-4. **Round 3** is the last one by default.
+4. **More rounds** follow in the same way, as long as they are needed. After round 3 with a blocker
+   or a major still open, the executor reports to the planner.
 
 - **Open or closed:** a blocker or a major is closed when its reviewer confirms the fix, or accepts
   the executor's reason. Until then it is open. A minor is closed by the executor's answer.
@@ -78,8 +79,8 @@ join the small ones.
   for it.
 - **The end:** no open blocker or major, except those marked "open, for the planner". The executor
   reports "ready" to the planner, with those points and with the minors that it did not fix.
-- **No end after three rounds:** the executor stops and reports the open points. The planner allows
-  one more round with a written reason, decides the points that are its own to decide, or asks the
+- **No end after three rounds:** the executor reports the open points. The planner allows more
+  rounds while they still bring progress, decides the points that are its own to decide, or asks the
   human.
 
 ## Where the review happens
@@ -88,7 +89,7 @@ On the pull request. Every finding and every answer is a comment there (`gh pr c
 `gh pr review`). The pull request is the meeting room: the executor and the reviewers meet in it
 without the planner, the planner reads it once at the end, and the journal can point at it later.
 
-With no remote repository, use a file `reviews/<package>.md` on the branch in the same way, and
+With no remote repository, use a file `reviews/<milestone>.md` on the branch in the same way, and
 delete it before the merge.
 
 A reviewer that only reads uses the diff. A reviewer that runs things (`verifier`, `ux`) works in its
@@ -121,8 +122,8 @@ PULL REQUEST: #<number> in <repository path>. Read it with `gh pr view <number>`
 `gh pr diff <number>`. If your lens runs things, run them only in your own copy of the branch at
 <path>, never in the executor's folder.
 
-WHAT IT MUST DO: kia-context/logs/PROGRESS.md, milestone M<..>, deliverables <..>, and its
-acceptance criteria. Read that part.
+WHAT IT MUST DO: kia-context/logs/PROGRESS.md, milestone M<..> (every milestone of this pull
+request): all its deliverables and its acceptance criteria. Read that part.
 
 YOUR LENS: <name>. You ask: "<the question of the lens>". You look at: <the list of the lens>.
 Also read: <the file the lens names, for example kia-context/specs/ARCHITECTURE.md §..>.

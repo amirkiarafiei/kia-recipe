@@ -31,20 +31,21 @@ One line in the journal of `TRAINS.md`, at the moment you notice it:
 - a wake-up that did the wrong thing;
 - something the principal reported about the recipe.
 
-Write what happened, in which package, and what it cost (time, rounds, a repeated package). Do not
+Write what happened, in which milestone, and what it cost (time, rounds, work done twice). Do not
 write the solution yet. A solution that is written in the middle of the work fits the one case in
 front of you.
 
 ## Proposals: the form
 
-At the end of the train, read the journal as a whole. Group the observations. Propose only where you
-have evidence; one bad afternoon is not a pattern.
+At the end of the train, read the journal as a whole, and the transcripts of the agents where the
+tool keeps them. Group the observations. Propose only where you have evidence; one bad afternoon is
+not a pattern.
 
 ```markdown
 ### Proposal <n>: <short name>
 
-**What happened.** <The observation, with the packages and pull requests where it showed.>
-**How often.** <In <k> of <m> packages. Counted, not estimated.>
+**What happened.** <The observation, with the milestones and pull requests where it showed.>
+**How often.** <In <k> of <m> milestones. Counted, not estimated.>
 **What it cost.** <Time, rounds, repeated work: what you can show.>
 **Why it happened.** <The cause as far as you know it. Say "not sure" when you are not.>
 **The change.** <The exact text to change, add or delete, and in which file of the recipe.>

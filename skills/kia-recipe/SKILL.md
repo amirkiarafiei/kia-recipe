@@ -24,19 +24,24 @@ You, the agent that reads this, are the **planner**.
 | Word | Meaning |
 |---|---|
 | **Train** | A group of milestones that were planned together and are executed in one loop. The loop ends when the train is done or the human stops it. The next train starts with a new plan and a new yes. Trains are numbered T1, T2, … |
-| **Milestone** | As in kiacontext: a large piece of work in `kia-context/logs/PROGRESS.md`, with deliverables as checkboxes and numbered acceptance criteria. |
-| **Package** | The work of one pull request. One milestone, a part of a large milestone, or a few small milestones that touch the same code. |
-| **Lane** | A path of packages that one executor carries from start to end, on its own branch, in its own folders. One lane is the normal case. Two or more lanes run at the same time. |
-| **Setup** | The plan of a train: packages, lanes, who builds, who reviews, when the principal looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
+| **Milestone** | As in kiacontext: a large piece of work in `kia-context/logs/PROGRESS.md`, with deliverables as checkboxes and numbered acceptance criteria. It is the unit of this recipe: it is built as a whole, and it is never split. |
+| **Lane** | A series of milestones that go in one direction, independent of the other lanes. A subagent carries a lane from start to end, or the planner itself, in its own folders. Most trains have no lane or one. Two or more lanes run at the same time only when that is earned. |
+| **Setup** | The plan of a train: the order of the milestones, the lanes, who builds, who reviews, when the principal looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
 | **Round** | One pass of review on a pull request, and the executor's answer to it. |
+
+**One milestone, one pull request.** A milestone is built, its pull request is opened and reviewed, its
+report is written in kiacontext, and then the next milestone starts. More than one milestone may share
+one pull request when the planner and the executor decide so. A part of a milestone never gets a pull
+request of its own. A milestone that looks too large for one pull request is badly sized: it is
+planned again with the human, in kiacontext. It is not cut here.
 
 ## The roles
 
 | Role | Who | Does | Never does |
 |---|---|---|---|
 | **Human** | The owner of the project | Plans the milestones with the planner. Approves the setup. Decides what only a human may decide. Approves each change of this recipe. | — |
-| **Planner** | You: the main agent, the one the human talks to | Proposes the setup. Cuts packages. Builds, or briefs an executor. Checks every pull request last, and merges. Keeps kiacontext true. Keeps the journal. Proposes improvements of the recipe. | Merges without a review. Changes this recipe without the human's yes. Guesses a decision that belongs to the human. |
-| **Executor** | The planner itself (the default), or one subagent for each lane. A lane keeps its subagent from package to package | Builds one package on a branch, deliverable by deliverable. Opens the pull request. Runs the review rounds with the reviewers. Comes back when the pull request is ready. | Merges. Changes an acceptance criterion or a test to pass. Edits files of another lane. |
+| **Planner** | You: the main agent, the one the human talks to | Proposes the setup. Builds, or briefs an executor. Checks every pull request last, and merges. Keeps kiacontext true. Keeps the journal. Proposes improvements of the recipe. | Merges without a review. Changes this recipe without the human's yes. Guesses a decision that belongs to the human. |
+| **Executor** | The planner itself (the default), or one subagent for each lane. A lane keeps its subagent from milestone to milestone | Builds a whole milestone on a branch, deliverable by deliverable. Opens the pull request. Runs the review rounds with the reviewers. Comes back when the pull request is ready. | Merges. Changes an acceptance criterion or a test to pass. Edits files of another lane. |
 | **Reviewers** | Small agents, each with one lens | Read the pull request through one lens and post findings on it. | Edit code. Talk to anyone but the executor, through the pull request. |
 | **Principal** | One free agent with no task of its own | Walks around: looks at the planner, the lanes, the checks, the blockers, the waste and the upkeep that nobody does. Reports to the planner, with options. | Commands anyone. Edits anything. |
 
@@ -63,14 +68,14 @@ context make decisions that do not fit together, and every handoff loses detail.
 Choose the first setup in this list that fits. Move to a setup with more agents only when you can say
 why with high confidence, and write that reason into the setup.
 
-1. **Solo.** The planner builds the package itself. Reviewers review the pull request. The planner
+1. **Solo.** The planner builds the milestone itself. Reviewers review the pull request. The planner
    merges. This is the default.
 2. **One lane.** One executor subagent builds; the planner stays free to orchestrate. Choose it when
-   all of these hold: every decision the work needs is already written in kiacontext; the package is
+   all of these hold: every decision the work needs is already written in kiacontext; the milestone is
    long enough that the handoff pays; and the planner's own context is better kept for the many
-   packages that follow.
+   milestones that follow.
 3. **Several lanes.** Two or more executors build at the same time. Choose it only when all of these
-   hold: the lanes touch different folders; the interfaces between them are written and merged before
+   hold: the lanes touch different folders; what the lanes share is already merged before
    the lanes start; no lane needs a result of another lane to continue; and each lane is long. Then a
    principal watches the lanes.
 
@@ -81,13 +86,15 @@ reviewer that runs things gets its own working copy
 ## Before the train leaves
 
 Nothing is built before the human has said yes to the setup. A loop runs for hours or days; a mistake
-in the setup repeats in every package.
+in the setup repeats in every milestone.
 
 1. **Read kiacontext**: `kia-context/INDEX.md`, then `specs/MANIFESTO.md`, `specs/ARCHITECTURE.md`,
    `logs/PROGRESS.md` and the open questions in `logs/BRAINSTORM.md`.
 2. **Check that the milestones can be executed.** Each has deliverables as checkboxes and acceptance
-   criteria that a test or a command can show. Each decision the work needs is made. If not, say what
-   is missing and settle it with the human first. Do not start a train on an unclear plan.
+   criteria that a test or a command can show. Each decision the work needs is made. Each has a size
+   that fits: more than a single issue, and small enough that the reviewers can review its pull
+   request properly. If not, say what is missing or badly sized, and settle it with the human first,
+   in kiacontext. Do not start a train on an unclear plan.
    `PROGRESS.md` also states its loop and its circuit breakers (kiacontext writes them by default).
    If they are missing, the setup states them.
 3. **List what only the human can give**, for the whole train, in one list: decisions, access,
@@ -104,14 +111,15 @@ yes. A different set of lenses for one pull request does not.
 
 ## The loop
 
-One turn handles one package. Repeat until the train is done.
+One turn handles one milestone, or the milestones that share a pull request. Repeat until the train
+is done.
 
-1. **Read the state.** `PROGRESS.md` says what is done. `TRAINS.md` says which package is in work, who
-   holds it, and which pull request belongs to it. The repository and its pull requests say the rest.
-   Never start a package that someone already holds.
-2. **Take the next package** in the order of the setup.
+1. **Read the state.** `PROGRESS.md` says what is done. `TRAINS.md` says which milestone is in work,
+   who holds it, and which pull request belongs to it. The repository and its pull requests say the
+   rest. Never start a milestone that someone already holds.
+2. **Take the next milestone** in the order of the setup.
 3. **Build it.**
-   - *Solo:* make a branch and work through the deliverables with the loop of `PROGRESS.md`.
+   - *Solo:* make a branch and work through all its deliverables with the loop of `PROGRESS.md`.
    - *Delegated:* write the brief ([references/briefs.md](references/briefs.md)) and start the
      executor. Then leave it alone. It comes back in three cases only: the pull request is ready, a
      decision is needed that it may not make, or a stop of this recipe applies.
@@ -123,7 +131,7 @@ One turn handles one package. Repeat until the train is done.
    [references/reviewers.md](references/reviewers.md); the setup names the one in use.
 5. **The planner's check.** Only now you read the pull request in full. Merge when all of these are
    true:
-   - each acceptance criterion of the package is shown with evidence in the pull request;
+   - each acceptance criterion of each milestone in the pull request is shown with evidence there;
    - the project's check command passes on the head of the branch, run now and not taken on trust;
    - each finding of severity blocker or major is closed, or it was left "open, for the planner" and
      you decide it now, with your reason written on the pull request;
@@ -131,13 +139,13 @@ One turn handles one package. Repeat until the train is done.
    - the kiacontext files are true for the new state.
 
    Your approval is one comment on the pull request, "Planner check passed", and the merge. If one
-   point is false, send the package back to the same executor with the exact point.
-6. **Record.** Tick the deliverables in `PROGRESS.md` and write their report lines. Put a decision
-   that earns it into `BRAINSTORM.md`. Add one journal line to `TRAINS.md`: the package, the pull
-   request, the count of rounds, and what cost time.
+   point is false, send the pull request back to the same executor with the exact point.
+6. **Record.** Tick the deliverables in `PROGRESS.md` and write the report of the milestone there.
+   Put a decision that earns it into `BRAINSTORM.md`. Add one journal line to `TRAINS.md`: the
+   milestone, the pull request, the count of rounds, and what cost time.
 7. **Let the principal look**, at the points that the setup names
    ([references/principal.md](references/principal.md)).
-8. **Next package.** After a merge, every other open lane takes the new main branch before it
+8. **Next milestone.** After a merge, every other open lane takes the new main branch before it
    continues.
 
 **When the train is done:** write the report for the human (what was built, what is open, what it
@@ -146,11 +154,11 @@ still open, and why. Stop the schedule.
 
 ## Stops
 
-Stop the package, write the reason under "Waiting for the human" in `TRAINS.md`, and continue with a
-package that does not depend on it. When no such package is left, stop the schedule, write down how
-the human starts it again, and wait.
+Stop the milestone, write the reason under "Waiting for the human" in `TRAINS.md`, and continue with
+a milestone that does not depend on it. When no such milestone is left, stop the schedule, write down
+how the human starts it again, and wait.
 
-A stopped package keeps its branch and its pull request. Mark the pull request as a draft and write
+A stopped milestone keeps its branch and its pull request. Mark the pull request as a draft and write
 one comment on it: why it stopped, and what is open. Do not close a pull request, and do not delete a
 branch with work that is not merged, unless the human says so.
 
@@ -159,13 +167,13 @@ branch with work that is not merged, unless the human says so.
 - An action that cannot be undone or that reaches outside the repository, and that the approved setup
   does not name: a deploy, a deletion of data, a message to other people, a release.
 - The circuit breakers of `PROGRESS.md`: three failed attempts on one deliverable.
-- Three review rounds with a blocker or a major finding still open. You may allow one more round with
-  a written reason. After that you decide the points that are yours to decide (technical points
-  inside the approved plan), and you ask the human about the rest.
+- Three review rounds with a blocker or a major finding still open. The executor reports to you. You
+  allow more rounds while they still bring progress. If they do not, you decide the points that are
+  yours to decide (technical points inside the approved plan), and you ask the human about the rest.
 - An executor that is silent for longer than the setup allows, or whose session cannot be found.
   What to do first is in [references/loop.md](references/loop.md).
 - Two lanes that changed the same file, or that decided the same question in two ways.
-- A limit of the setup is reached: time, money, or a count of packages.
+- A limit of the setup is reached: time or money.
 
 Never pass a stop by changing a test, a criterion or a check.
 
@@ -186,7 +194,7 @@ A new subagent knows nothing and must read before it can work. A session that al
 same part knows much, and may also carry old mistakes. For each handoff choose on purpose
 ([references/sessions.md](references/sessions.md)):
 
-- **Reuse** the same session for the next step of the same thing: the next package of a lane, the fix
+- **Reuse** the same session for the next step of the same thing: the next milestone of a lane, the fix
   after a review, the second look of a reviewer at its own findings.
 - **Start fresh** when an independent view is the point (a first review, the principal), or when the
   old session is full, confused or wrong too often.
@@ -201,7 +209,7 @@ While you run a train you are also the one who watches how the recipe works. Thi
 has a hard border.
 
 - **During the train:** when a step of the recipe costs time, fails, or is worked around, add a line
-  to the journal in `TRAINS.md`: what happened, in which package, and what it cost. Facts only.
+  to the journal in `TRAINS.md`: what happened, in which milestone, and what it cost. Facts only.
 - **At the end of the train, or earlier when something serious repeats:** write proposals
   ([references/improving.md](references/improving.md)). Each one gives the observation with its
   evidence, the cause as far as you know it, the exact change of the recipe, the effect you expect,

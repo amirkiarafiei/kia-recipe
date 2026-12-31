@@ -15,11 +15,13 @@ full context. The planner chooses on purpose, each time.
 
 ## When to reuse
 
-- **The next package of the same lane.** The executor knows the code it wrote. Tell it what was
+- **The next milestone of the same lane.** The executor knows the code it wrote. Tell it what was
   merged since, and give it the next brief.
-- **The fix after a review, and a package that came back from the planner's check.** Always the
+- **The fix after a review, and a pull request that came back from the planner's check.** Always the
   session that wrote the code.
 - **The second look of a reviewer** at its own findings.
+- **A reviewer for a new pull request in an area that it reviewed before.** It knows the code, and it
+  did not build it.
 - **A session of another tool that the human keeps for this project** and that was briefed on it: a
   good second opinion with a different model, at the cost of one message.
 
@@ -42,7 +44,7 @@ there room left in it? Reuse it when all three answers are yes.
 - A short side task that needs what is in your head and in no file yet: "try whether this approach
   works at all", "find where this is used, given all we decided".
 - You will read and check the result yourself.
-- **Never fork for a review, and never to build a package.** A fork thinks what you think. And a
+- **Never fork for a review, and never to build a milestone.** A fork thinks what you think. And a
   forked builder starts with your whole long context and has little room for its own work.
 
 ## When to retire

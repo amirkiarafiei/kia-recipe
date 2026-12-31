@@ -27,7 +27,7 @@ by this recipe itself; what the recipe learns in use goes into `TRAINS.md` and i
   "uses quota much faster than a single conversation".
 
 **In the recipe:** rule zero. Solo is the default. A lane must be earned. Several lanes need
-different folders, written interfaces and independent work.
+different folders, shared parts that are already merged, and independent work.
 
 ### A handoff loses context
 
@@ -59,8 +59,8 @@ Each lane owns its folders. The pull request is the one shared board.
 - **Other recipes.** *superpowers* reviews each task with a fresh agent, and caps the rounds ("Five
   rounds maximum per task").
 
-**In the recipe:** fresh reviewers with one lens each; a `verifier` that runs things; a cap of three
-rounds; the planner as the last, central check before a merge.
+**In the recipe:** fresh reviewers with one lens each; a `verifier` that runs things; a report to the planner after
+three rounds; the planner as the last, central check before a merge.
 
 ### A long-running orchestrator degrades
 

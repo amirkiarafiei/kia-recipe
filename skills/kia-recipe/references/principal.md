@@ -17,10 +17,10 @@ The setup names the points. Good defaults:
 
 | Point | Why |
 |---|---|
-| After the first merged package of a train | A mistake in the setup shows in the first package. Find it before it repeats. |
-| After every third or fourth merged package, or once for each milestone | The slow problems: checks that get slower, documents that fall behind, rounds that get longer. |
+| After the first merged milestone of a train | A mistake in the setup shows in the first milestone. Find it before it repeats. |
+| After every second or third merged milestone | The slow problems: checks that get slower, documents that fall behind, rounds that get longer. |
 | With several lanes: each time a lane opens a pull request, and before each merge | Two lanes that touched the same file, or decided the same question in two ways. |
-| When the planner hits a stop, or works on one package much longer than on the others | A second pair of eyes on a blocker. |
+| When the planner hits a stop, or works on one milestone much longer than on the others | A second pair of eyes on a blocker. |
 | At the end of the train | Material for the report and for the proposals. |
 
 A principal that looks too often costs more than it finds. With one lane and no trouble, a few looks
@@ -32,7 +32,7 @@ It gets no summary from the planner; a summary would carry the planner's view. I
 itself, the repository and the pull requests first:
 
 - the repository: `git log`, the branches, the open and merged pull requests with their comments;
-- `kia-context/logs/PROGRESS.md` and `kia-context/logs/TRAINS.md` (the setup, the package table, the
+- `kia-context/logs/PROGRESS.md` and `kia-context/logs/TRAINS.md` (the setup, the milestone table, the
   journal, the earlier reports of the principal);
 - the results of the checks, and how long they take;
 - the transcripts of the agents, where the tool keeps them and they can be read.
@@ -50,7 +50,7 @@ itself, the repository and the pull requests first:
   brief or the project rules should say it once); rounds that do not get shorter; findings that are
   closed with words and not with a fix.
 - **Waste:** the same files read again by every new agent; work done twice; a strong model on routine
-  work; a package so large that its review took longer than its build.
+  work; a milestone so large that the reviewers could not review its pull request properly.
 - **The documents:** kiacontext files that no longer say what the code does.
 - **Upkeep:** the routine things that a focused builder leaves behind: dead code, checks that got
   slow, flaky tests, the size of what is shipped (for example the bundle of a web app), documents
@@ -59,7 +59,7 @@ itself, the repository and the pull requests first:
 ## What it sends back
 
 ```markdown
-Principal report, train T<n>, after package P<k>.
+Principal report, train T<n>, after milestone M<k>.
 
 1. <What I saw.> Evidence: <pull request, commit, file, or the journal line>.
    Why it matters: <one line>. Suggestion: <one line>.
@@ -79,9 +79,8 @@ evidence is left out.
 - A point about the project goes into the work. A point about the recipe itself goes into the list of
   proposals ([improving.md](improving.md)); the planner does not change the recipe because the
   principal said so.
-- An upkeep point that is worth doing becomes a small package of its own, for an executor on the
-  middle or the small model. The planner does not spend its own context on routine upkeep: it gives
-  the go, and it merges.
+- Upkeep points go into the report of the train, for the human. Who fixes them, and when, is an open
+  question of this prototype.
 
 ## The principal brief
 
@@ -90,9 +89,9 @@ You are the principal of a train of work in the repository <path>. You have no t
 walk around, look, and report to me, the planner. You change no file and you message no other agent.
 
 READ: AGENTS.md; kia-context/INDEX.md; kia-context/logs/PROGRESS.md (the milestones of this train);
-kia-context/logs/TRAINS.md (the approved setup, the package table, the journal, earlier reports).
+kia-context/logs/TRAINS.md (the approved setup, the milestone table, the journal, earlier reports).
 THEN LOOK YOURSELF: `git log`, the branches, the pull requests and their comments (`gh pr list`,
-`gh pr view`), the check results (optional: and the transcripts at <path>).
+`gh pr view`), the check results, and the transcripts of the agents at <path>.
 
 LOOK FOR: the planner leaving the setup or going in a circle; lanes that touch the same files or
 decide the same thing in two ways; a blocker that is worked around and never removed; checks that are

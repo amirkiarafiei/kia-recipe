@@ -2,7 +2,7 @@
 description: >
   The record of the trains of this project. A train is a group of milestones that agents execute in
   one loop, with the skill kia-recipe. For each train this file holds the setup that the human
-  approved, the state of its packages, the sessions in use, a journal, the reports of the principal,
+  approved, the state of its milestones, the sessions in use, a journal, the reports of the principal,
   what waits for the human, and at the end the report and the proposals for the recipe. The planner
   reads it at every wake-up and writes to it at every step.
   NOT here: what a milestone must deliver (PROGRESS.md), why a design decision was made
@@ -18,7 +18,7 @@ last_updated: "<date>"
 
 > Copy this file to `kia-context/logs/TRAINS.md` when the first setup is approved, and add it to
 > `kia-context/INDEX.md`. Delete this note. One section for each train; the newest train is last.
-> Never renumber a train or a package.
+> Never renumber a train.
 
 ## Train T1: <short name>
 
@@ -30,30 +30,30 @@ last_updated: "<date>"
 <The setup, as the human approved it. Template: references/setup.md of the skill. A later change is
 added below it with its own date and its own yes; the approved text is not rewritten.>
 
-### Packages
+### Milestones
 
-| # | Package | From | Executor | Branch | Pull request | State | Rounds |
-|---|---|---|---|---|---|---|---|
-| P1 | <name> | M.., lane .. | planner | train-T1/P1-<name> | #.. | planned / in work / in review / ready / merged / blocked | .. |
+| Milestone | Lane | Executor | Branch | Pull request | State | Rounds |
+|---|---|---|---|---|---|---|
+| M.. <name> | — | planner | train-T1/M..-<name> | #.. | planned / in work / in review / ready / merged / blocked | .. |
 
 ### Sessions
 
 | Name or id | Role | Holds | State |
 |---|---|---|---|
-| <name> | executor of lane .. | P2 | active / idle / retired |
+| <name> | executor of lane .. | M.. | active / idle / retired |
 
 ### Waiting for the human
 
 | # | Since | What is needed | Blocks |
 |---|---|---|---|
-| 1 | <date> | <the exact question, with the options> | P.. |
+| 1 | <date> | <the exact question, with the options> | M.. |
 
 ### Journal
 
-One line for each merged package, and one line for each observation about the recipe. Newest last.
-Facts only: what happened, in which package, what it cost.
+One line for each merged milestone, and one line for each observation about the recipe. Newest last.
+Facts only: what happened, in which milestone, what it cost.
 
-- <date> P1 merged (#..), 2 rounds. <What cost time.>
+- <date> M.. merged (#..), 2 rounds. <What cost time.>
 - <date> Observation: <a step of the recipe that was skipped, failed or cost much>.
 
 ### Principal reports
