@@ -64,6 +64,8 @@ points replace parts of it.
   `kia-context/specs/DESIGN.md`, so that a new design can be tried.
 - Every agent may use any skill that the developer has installed and that fits its task. The recipe
   names no skill and needs none.
+- README: Install and Use come first, and a new Support section lists the tools. Claude Code is
+  supported; Codex and Antigravity are not checked yet.
 - New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
   hierarchy picture shows one pull request for each milestone.
 

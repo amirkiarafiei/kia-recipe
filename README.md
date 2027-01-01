@@ -22,6 +22,23 @@ A **train** is a group of milestones that are planned together and executed in o
 milestones that cannot be tested apart may share one. A **lane** is a series of whole milestones
 that one executor carries from start to end.
 
+## Install
+
+```bash
+npx skills add amirkiarafiei/kia-recipe
+```
+
+It works with every agent that the [skills CLI](https://github.com/vercel-labs/skills) supports.
+Your project needs Kia Context, with milestones in `kia-context/logs/PROGRESS.md`.
+
+## Use
+
+Ask your agent:
+
+> Use kia-recipe to execute milestones M5 to M8.
+
+It reads the project, proposes a setup on one screen, and waits for your yes. Then it runs the loop.
+
 ## The loop
 
 ![The loop of kia-recipe](assets/loop.drawio.png)
@@ -47,29 +64,12 @@ request, normally 1 to 5. There are 12 to start with:
 | [Non-technical user](skills/kia-recipe/references/personas/non-technical-user.md) | Words and first steps, as a user sees them |
 | [Context keeper](skills/kia-recipe/references/personas/context-keeper.md) | Whether the project's documents are still true |
 
-## Three strategies
+## Strategies
 
 The simplest strategy that works is the best one. Agents that build at the same time are the
 exception.
 
-![Three strategies](assets/strategies.drawio.png)
-
-## Install
-
-```bash
-npx skills add amirkiarafiei/kia-recipe
-```
-
-It works with every agent that the [skills CLI](https://github.com/vercel-labs/skills) supports.
-Your project needs Kia Context, with milestones in `kia-context/logs/PROGRESS.md`.
-
-## Use
-
-Ask your agent:
-
-> Use kia-recipe to execute milestones M5 to M8.
-
-It reads the project, proposes a setup on one screen, and waits for your yes. Then it runs the loop.
+![The three strategies: solo, one lane, several lanes](assets/strategies.drawio.png)
 
 ## Two modes
 
@@ -81,13 +81,6 @@ far it is), the rules for working at the same time, and the comments through whi
 different developers talk. Kia Context keeps the context of the project; the index issue keeps the
 state of the train. The form is in [index.md](skills/kia-recipe/references/index.md).
 
-## Status
-
-Prototype, version 0.1.0. The recipe improves from what happens when it is used: the planner writes
-down what went wrong and proposes changes. It never changes the recipe itself. Each new version needs
-your approval. The reasons behind the rules, with their sources, are in
-[evidence.md](skills/kia-recipe/references/evidence.md).
-
 ## Compatibility with Kia Context
 
 ![The human and the agent between Kia Context and kia-recipe](assets/kia-context.drawio.png)
@@ -95,5 +88,26 @@ your approval. The reasons behind the rules, with their sources, are in
 kia-recipe is built on [Kia Context](https://github.com/amirkiarafiei/kia-context) and needs it.
 Kia Context keeps what the project decided and what it plans; kia-recipe takes the planned
 milestones from it and says who builds them and how.
+
+## Support
+
+The recipe needs three things from a tool: subagents with a chosen model, a way to continue them,
+and a way to wake the planner.
+
+| Tool | Support | Models: strong · middle · small |
+|---|---|---|
+| [<img src="assets/tools/claude-code.svg" alt="" width="18" height="18" align="texttop" /> Claude Code](https://claude.com/claude-code) | ✓ | Opus, medium · Sonnet, high · Haiku, xhigh |
+| [<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools/codex-cli-dark.svg"><img src="assets/tools/codex-cli.svg" alt="" width="18" height="18" align="texttop" /></picture> Codex](https://github.com/openai/codex) | | |
+| [<img src="assets/tools/antigravity.svg" alt="" width="18" height="18" align="texttop" /> Antigravity](https://antigravity.google) | | |
+
+Codex and Antigravity are not checked yet. The work is in
+[issue 1](https://github.com/amirkiarafiei/kia-recipe/issues/1).
+
+## Status
+
+Prototype, version 0.1.0. The recipe improves from what happens when it is used: the planner writes
+down what went wrong and proposes changes. It never changes the recipe itself. Each new version needs
+your approval. The reasons behind the rules, with their sources, are in
+[evidence.md](skills/kia-recipe/references/evidence.md).
 
 License: MIT.
