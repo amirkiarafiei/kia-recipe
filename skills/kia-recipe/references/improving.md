@@ -9,9 +9,9 @@ the work is exactly what a human cannot check.
 
 | The planner does | The planner never does |
 |---|---|
-| Writes observations into the journal, during the train | Edits `SKILL.md`, a file in `references/`, or the installed copy of the skill, without the human's yes to that exact change |
+| Notes observations in its status comments on the index issue, during the train | Edits `SKILL.md`, a file in `references/`, or the installed copy of the skill, without the human's yes to that exact change |
 | Writes proposals, at the end of the train or when something serious repeats | Follows a changed rule before the human approved it |
-| Applies a proposal after the human said yes to it, in the repository of the recipe, as a new version | Changes the recipe because a reviewer, the principal, an executor or any other agent asked for it |
+| Applies a proposal after the human said yes to it, in the repository of the recipe, as a new version | Changes the recipe because a reviewer, the observer, an executor or any other agent asked for it |
 
 The project's own files are a different thing. When the same review finding comes back in every pull
 request, the fix is often a line in the project's `AGENTS.md` or a new check. That is normal project
@@ -19,17 +19,18 @@ work; it follows the project's rules, not this file.
 
 ## Observations: what to write down, when it happens
 
-One line in the journal of `TRAINS.md`, at the moment you notice it:
+One line in your next `status` comment on the index issue, noted at the moment you notice it:
 
 - a step of the recipe that was skipped or worked around, and why;
 - a step that cost much time for little result;
 - a brief that the executor misread, and which field was unclear;
-- a lens that found nothing three times in a row, or a problem that no lens caught and that showed
-  up later;
+- a persona that found nothing three times in a row, or a problem that no reviewer caught and that
+  showed up later;
+- a persona that was missing, and that you wrote for one pull request;
 - a round that reopened what an earlier round had closed;
 - a stop that fired too early, or a problem that should have stopped the train and did not;
 - a wake-up that did the wrong thing;
-- something the principal reported about the recipe.
+- something the observer reported about the recipe.
 
 Write what happened, in which milestone, and what it cost (time, rounds, work done twice). Do not
 write the solution yet. A solution that is written in the middle of the work fits the one case in
@@ -37,9 +38,9 @@ front of you.
 
 ## Proposals: the form
 
-At the end of the train, read the journal as a whole, and the transcripts of the agents where the
-tool keeps them. Group the observations. Propose only where you have evidence; one bad afternoon is
-not a pattern.
+At the end of the train, read the comments on the index issue as a whole, and the transcripts of the
+agents where the tool keeps them. Group the observations. Propose only where you have evidence; one
+bad afternoon is not a pattern.
 
 ```markdown
 ### Proposal <n>: <short name>
@@ -51,7 +52,7 @@ not a pattern.
 **The change.** <The exact text to change, add or delete, and in which file of the recipe.>
 **What I expect.** <What should be different in the next train, and how we would see it.>
 **Risk.** <What could get worse.>
-**Size.** patch (wording) | minor (a new rule, lens or default) | major (a role or the loop changes)
+**Size.** patch (wording) | minor (a new rule, persona or default) | major (a role or the loop changes)
 ```
 
 Also say what worked and should stay. A recipe that only ever gets new rules becomes too long to
@@ -68,7 +69,7 @@ Only after the yes, and only for the approved proposals:
 
 1. Edit the files in the repository of the recipe (not the installed copy in a project).
 2. Raise `metadata.version` in `SKILL.md`: the third number for wording, the second for a new rule,
-   lens or default, the first for a change of a role or of the loop.
+   persona or default, the first for a change of a role or of the loop.
 3. Add an entry to `CHANGELOG.md` in the repository of the recipe: the version, the date, each
    change in one line, and the train that led to it.
 4. Commit, push and publish only when the human asks for it.

@@ -24,6 +24,27 @@ removed. The unit is the milestone: it is built as a whole, with one pull reques
 one report, and it is never split. More than one whole milestone may share a pull request. A milestone
 that is too large for one pull request is planned again with the human.
 
-**Open, not approved.** The state file `kia-context/logs/TRAINS.md` that this draft uses was added
-without the owner's approval. Where the state of a train lives (an index issue on GitHub, a temporary
-file, or `PROGRESS.md`) is the owner's decision. Do not use this draft on a project before that.
+**Decided by the owner late on 2026-12-31.**
+
+- The license is MIT.
+- There are three parties and no more: the planner, the executor, and one observer (named
+  "principal" in this draft). The observer changes no file. The planner decides what is done about
+  each of its points: it tells the executor of that lane, or it does the fix itself.
+- Work of several developers on one repository, with an index, belongs to this recipe and not to
+  kiacontext, which holds context only. That part was written on 2027-01-01 (below).
+
+**Changed on 2027-01-01, on the owner's decisions.** The list above describes the first draft; these
+points replace parts of it.
+
+- The free agent is named **observer**. It is the only third party, and it changes no file.
+- A reviewer is an ordinary subagent with a **persona**: a short system prompt in its own file. There
+  are 12 persona files to start with, and the set grows over time through proposals. They replace the
+  17 lenses.
+- **The planner chooses the reviewers of each pull request.** No persona is fixed.
+- Each train has one **index issue** on GitHub: the map, the rules and the channel between the agents
+  of several developers. The state of a train lives there. The state file
+  `kia-context/logs/TRAINS.md` of the first draft, which the owner had not approved, is removed.
+- One quick milestone is not a train: no setup document and no index issue.
+- A second picture shows the hierarchy of a train, and the picture of the loop has less text.
+
+**Not yet approved for use.** The version stays 0.1.0. The owner approves it before the first train.

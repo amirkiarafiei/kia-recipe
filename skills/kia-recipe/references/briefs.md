@@ -7,7 +7,7 @@ context it makes them differently than you would. A good brief is the main prote
 ## Rules for every brief
 
 1. **Six fields in every brief for work**: goal, decisions, scope, constraints, verification, output.
-   The reviewer brief and the principal brief are fixed texts with their own fields.
+   The reviewer brief and the observer brief are fixed texts with their own fields.
 2. **Point at files; do not retell them.** Name the kiacontext files and sections to read. A retold
    decision is a second copy, and the copy is the one that will be wrong.
 3. **Give the goal of the human, not only the task.** An agent that knows why can decide small things
@@ -51,7 +51,8 @@ WHAT YOU MAY DECIDE
 
 CONSTRAINTS
 - Branch: <train-T1/M6-name>, from the current main branch.
-- Work through the deliverables with the loop and the circuit breakers of PROGRESS.md.
+- Work through the deliverables with the loop and the circuit breakers of PROGRESS.md. Tick each
+  deliverable there, on your branch, when it is done.
 - Commit and push your branch after each deliverable, so that the planner can see where you are.
 - Never change a test, a check or an acceptance criterion to make it pass.
 - <project rules that matter here: language, commit style, no secrets in the repository, …>
@@ -65,9 +66,12 @@ THE PULL REQUEST
 - Open it when the verification passes. Its description holds: what was built; the evidence for each
   acceptance criterion; "Decisions I made" (every choice that was not in this brief); "Not done" (what
   you left out, and why).
-- Then get it reviewed with these lenses: <lens names>. You may add one lens when the diff needs it.
-  <Nested: start the reviewers yourself, with the reviewer brief in
-  <skill folder>/references/reviewers.md, unchanged.>
+- Then get it reviewed by reviewers with these personas: <persona names>. You may add one when the
+  diff needs it.
+  <Nested: start the reviewers yourself. Each one gets the reviewer brief in
+  <skill folder>/references/reviewers.md with its blanks filled in and nothing else changed, and
+  the text of its persona file from <skill folder>/references/personas/. A reviewer that runs things
+  gets its own copy of the pushed branch first.>
   <Switchboard: end your turn with one line, "pull request #<n> is open, reviews wanted". I start
   the reviewers and wake you when the reviews are on the pull request.>
 - Answer every finding on the pull request: fixed (with the commit) or not taken (with the reason).
@@ -91,8 +95,9 @@ Read what comes back as a report, not as proof. The planner's own check (step 5 
 check command again and reads the pull request. A "ready" that does not pass the check goes back to
 the same executor with the exact point; it knows the code.
 
-In the milestone table of `TRAINS.md`, "ready" becomes *ready*. "Needs a decision" and "stopped" become
-*blocked*; when the human must decide, the question also goes under "Waiting for the human".
+On the index issue, the row of the milestone stays "In progress" until the merge. "Needs a decision"
+and "stopped" become "To be discussed"; when the human must decide, the question goes into a comment
+there.
 
 ## A brief for an agent of another vendor
 
@@ -103,4 +108,4 @@ more. Give it "report only, no edits" when you want a second opinion and not a c
 ## The other briefs
 
 - The reviewer brief is in [reviewers.md](reviewers.md).
-- The principal brief is in [principal.md](principal.md).
+- The observer brief is in [observer.md](observer.md).

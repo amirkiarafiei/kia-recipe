@@ -33,9 +33,9 @@ Answer these questions for the train. Write the answers into the setup.
 | Is everything that the lanes share already merged? | Not needed | Not needed | Yes |
 | Can each lane be finished and tested without the others? | Not needed | Not needed | Yes |
 
-One "no" in a column means: take the column to its left. When you are not sure, take solo. A wrong
-"solo" costs some of your context. A wrong "several lanes" costs days of work that does not fit
-together.
+If you cannot give the answer that a column needs, take the column to its left. When you are not
+sure, take solo. A wrong "solo" costs some of your context. A wrong "several lanes" costs days of
+work that does not fit together.
 
 **For several lanes, three things come before the lanes start:**
 
@@ -66,10 +66,13 @@ together.
 
 ### Milestones, in order
 
-| Milestone | Lane | Setup | Executor (one for each lane) | Lenses | Depends on |
+| Milestone | Lane | Setup | Executor (one for each lane) | Reviewers (a first idea) | Depends on |
 |---|---|---|---|---|---|
-| M5 <name> | — | solo | planner | acceptance, verifier, architecture | — |
-| M6 <name> | A | one lane | strong model, medium | acceptance, verifier, bug-hunter, security | M5 |
+| M5 <name> | — | solo | planner | product manager, system architect, test engineer | — |
+| M6 <name> | A | one lane | strong model, medium | systematic debugger, bug hunter, security engineer | M5 |
+
+The reviewers in the table are a first idea. The planner chooses them for each pull request, from
+what the milestone touches and risks (references/reviewers.md).
 
 Each milestone has its own pull request. <Or: M7 and M8 share one pull request, because …>
 
@@ -82,7 +85,7 @@ same time: the folders each lane owns, what they share and where it is merged, t
 (default 3), when a bigger reviewer is used, and who starts the reviewers: nested or switchboard
 (references/reviewers.md).>
 
-### Principal
+### Observer
 <When it looks: after the first merged milestone, then every <k> milestones; with several lanes, at
 each opened pull request.>
 
@@ -96,6 +99,8 @@ addition to the stops of the recipe.>
 
 ### Facts the loop reads
 - Check command: <the one command that runs the project's checks>
+- Index issue: <#number, after the yes | with no GitHub: the local file that holds the same body>
+- The planner's own notes (the sessions that it started): <a local file that is not committed>
 - Folder of the installed skill: <path>
 - Hosting: <GitHub with `gh` | another host | no remote: the reviews are in a file on the branch, and
   the merge is a local merge after the planner's check>
@@ -114,6 +119,7 @@ addition to the stops of the recipe.>
 
 ## After the yes
 
-Copy the setup into `kia-context/logs/TRAINS.md` and set the date of approval. From then on that
-file is the record. A change of lanes, models, limits or permissions is shown to the human as a
-change of the setup and gets its own yes.
+Set the date of approval. Open the index issue of the train, or add your rows to the one that
+exists, and post the setup there as your first comment ([index.md](index.md)). From then on that
+comment is the record. A change of lanes, models, limits or permissions is shown to the human as a
+change of the setup, gets its own yes, and is posted as a new comment.

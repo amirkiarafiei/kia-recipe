@@ -1,9 +1,10 @@
 # Why the recipe is built this way
 
-This file gives the reasons behind the rules, and where each reason comes from. Each source is marked
-as **measured** (a study with numbers), **opinion** (the experience of one team), or **documentation**
-(what a tool says about itself). All of them were read on 31 December 2026. Nothing here was measured
-by this recipe itself; what the recipe learns in use goes into `TRAINS.md` and into the proposals.
+This file gives the reasons behind the rules, and where each reason comes from. Each source is
+marked as **measured** (a study with numbers), **opinion** (the experience of one team), or
+**documentation** (what a tool says about itself). All of them were read on 31 December 2026.
+Nothing here was measured by this recipe itself; what the recipe learns in use goes into the status
+comments on the index issue of a train and into the proposals.
 
 ## What the sources say
 
@@ -48,7 +49,7 @@ runs the checks again; the rule never to change a test or a criterion to pass.
 - **Other recipes.** The *superpowers* skills forbid it directly: "Never dispatch multiple
   implementation subagents in parallel (conflicts)".
 
-**In the recipe:** reviewers and the principal run at the same time, because they change nothing.
+**In the recipe:** reviewers and the observer run at the same time, because they change nothing.
 Each lane owns its folders. The pull request is the one shared board.
 
 ### A check must come from outside the builder
@@ -59,8 +60,9 @@ Each lane owns its folders. The pull request is the one shared board.
 - **Other recipes.** *superpowers* reviews each task with a fresh agent, and caps the rounds ("Five
   rounds maximum per task").
 
-**In the recipe:** fresh reviewers with one lens each; a `verifier` that runs things; a report to the planner after
-three rounds; the planner as the last, central check before a merge.
+**In the recipe:** fresh reviewers with one persona each; a reviewer that runs things when something
+can be run; a report to the planner after three rounds; the planner as the last, central check
+before a merge.
 
 ### A long-running orchestrator degrades
 
@@ -75,17 +77,18 @@ session between milestones is normal.
 | Other recipe | It does | This recipe does | Why |
 |---|---|---|---|
 | superpowers | A fresh builder subagent for each small task, always | The planner builds by default; a subagent takes a whole lane, and only when the handoff is safe | For a strong model, each handoff costs more context than it saves. This is the owner's experience, in line with the Cognition text; it is not measured here. |
-| superpowers | One reviewer with two verdicts for each task | Several small reviewers with one lens each, for each pull request | The owner's experience: several narrow views find more than one wide one. To be checked in use. |
+| superpowers | One reviewer with two verdicts for each task | Several small reviewers with one persona each, for each pull request | The owner's experience: several narrow views find more than one wide one. To be checked in use. |
 | Antigravity Teamwork | A fixed team of roles | Roles that are added only when the setup earns them | Most trains need no team. |
 | All three | The human approves a plan | The human approves the setup, and every change of the recipe itself | The recipe is a prototype; its own rules are under test. |
 
 ## What is not known
 
 - **Whether several small reviewers beat one large one.** This is the working assumption of the
-  recipe, from the owner's experience. No measurement was found. The journal should record, for each
-  pull request, which lens found what.
-- **The right count of rounds, and the right rhythm for the principal.** The defaults are starting
+  recipe, from the owner's experience. No measurement was found. The status comments should record, for
+  each pull request, which persona found what.
+- **The right count of rounds, and the right rhythm for the observer.** The defaults are starting
   values.
+- **The Claude Code page on workflows, which the owner named, is not used here.**
 - **Two articles that the owner named could not be read**, because their site refuses automated
   readers: Letta, *Studying swarm architectures* and *Swarm harness*. Nothing from them is used here.
   A person can read them and add what they show.

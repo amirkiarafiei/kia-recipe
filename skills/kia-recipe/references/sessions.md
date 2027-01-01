@@ -32,7 +32,7 @@ there room left in it? Reuse it when all three answers are yes.
 
 - **A first review.** A reviewer must not know the executor's reasons; it must find them in the code
   or miss them.
-- **The principal.** Each look is a new one.
+- **The observer.** Each look is a new one.
 - **A lane that changes its subject.** The old context is weight, not help.
 - **A session that was wrong twice in the same way**, that argues with its own earlier work, or that
   lost the thread after its context was summarized.
@@ -56,15 +56,17 @@ there room left in it? Reuse it when all three answers are yes.
 
 **Before you retire a session that built something, ask it for a handoff note**: what it built and
 where, the decisions it made and why, what it tried that did not work, what it would do next, what
-it is not sure about. Put the note where the next session will read it: the pull request, or the
-journal. Then stop using the session. Remove a worktree or a branch only when its work is merged or
-given up on purpose.
+it is not sure about. Put the note where the next session will read it: the pull request, or a
+status comment on the index issue. Then stop using the session. Remove a worktree or a branch only
+when its work is merged or given up on purpose.
 
 ## The list of sessions
 
-Keep one small table in `TRAINS.md`: the name of the session, its role, what it holds, and its state
-(active, idle, retired). After a restart, names of subagents may be lost and only ids remain; the
-table is how the next planner finds the executor of an open pull request.
+Keep one small table in your own notes, in a local file that is not committed: the name of the
+session, its role, what it holds, and its state (active, idle, retired). It does not go into the
+index issue, because it means nothing on another machine. After a restart, names of subagents may be
+lost and only ids remain; the table is how the next planner finds the executor of an open pull
+request.
 
 ## What the tools give
 
@@ -77,6 +79,7 @@ marks as experimental without saying so in the setup.
 - **Several lanes need separate working copies.** Two executors in one folder overwrite each other.
   Give each lane its own worktree.
 - **Reviewers that only read** use the diff of the pull request and need no copy.
-- **Reviewers that run things** (`verifier`, `ux`) get their own copy of the pushed branch, for
-  example with `git worktree add --detach <folder> origin/<branch>`. The one who starts them makes the
-  copy and removes it after the round. No reviewer runs things in the executor's folder.
+- **Reviewers that run things** (the systematic debugger, the UI/UX reviewer) get their own copy of
+  the pushed branch, for example with `git worktree add --detach <folder> origin/<branch>`. The one
+  who starts them makes the copy and removes it after the round. No reviewer runs things in the
+  executor's folder.
