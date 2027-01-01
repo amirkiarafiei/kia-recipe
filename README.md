@@ -47,7 +47,7 @@ It reads the project, proposes a setup on one screen, and waits for your yes. Th
 
 A reviewer is an ordinary subagent with a short system prompt, its **persona**. Each persona is one
 file, so it works in every tool that can start a subagent. The planner chooses them for each pull
-request, normally 1 to 5. There are 12 to start with:
+request, normally 1 to 5. There are 14 to start with:
 
 | Persona | Looks at |
 |---|---|
@@ -60,6 +60,8 @@ request, normally 1 to 5. There are 12 to start with:
 | [Test engineer](skills/kia-recipe/references/personas/test-engineer.md) | Whether the tests would catch a mistake |
 | [Database engineer](skills/kia-recipe/references/personas/database-engineer.md) | Migrations, transactions, queries |
 | [Operations engineer](skills/kia-recipe/references/personas/operations-engineer.md) | Configuration, logs, deploy and rollback |
+| [Performance engineer](skills/kia-recipe/references/personas/performance-engineer.md) | Speed, memory and cost when the data grows |
+| [API designer](skills/kia-recipe/references/personas/api-designer.md) | The shape of an interface, and changes that break callers |
 | [UI/UX reviewer](skills/kia-recipe/references/personas/ui-ux-reviewer.md) | The screens, in a browser |
 | [Non-technical user](skills/kia-recipe/references/personas/non-technical-user.md) | Words and first steps, as a user sees them |
 | [Context keeper](skills/kia-recipe/references/personas/context-keeper.md) | Whether the project's documents are still true |
@@ -87,7 +89,9 @@ state of the train. The form is in [index.md](skills/kia-recipe/references/index
 
 kia-recipe is built on [Kia Context](https://github.com/amirkiarafiei/kia-context) and needs it.
 Kia Context keeps what the project decided and what it plans; kia-recipe takes the planned
-milestones from it and says who builds them and how.
+milestones from it and says who builds them and how. The two are separate projects, so a change in
+one can need a change in the other. They are checked against each other from time to time
+([improving.md](skills/kia-recipe/references/improving.md)).
 
 ## Support
 

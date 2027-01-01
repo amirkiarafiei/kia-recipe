@@ -29,7 +29,8 @@ Choose from what the milestone touches and from what it risks.
 ## The personas
 
 Each persona is one file in [personas/](personas/). The file is the system prompt. It is generic:
-it speaks of "the work", not of a pull request. So the planner can also use a persona for another
+it speaks of "the work", not of a pull request, and it names no file of the project. The planner
+puts the paths of the project into the brief. So the planner can also use a persona for another
 review, for example of a plan, a document or a design: it then writes a short brief of its own that
 says what to review and where it is. What is special for a pull request is in the reviewer brief
 below.
@@ -45,12 +46,14 @@ below.
 | [Test engineer](personas/test-engineer.md) | Would these tests fail if the code were wrong? | New tests, or a criterion that is shown only by a claim |
 | [Database engineer](personas/database-engineer.md) | Is the data safe and right? | A change of tables, a migration, a new query path |
 | [Operations engineer](personas/operations-engineer.md) | Can this be run, watched and rolled back? | Deploy files, configuration, background jobs |
+| [Performance engineer](personas/performance-engineer.md) | Is this fast enough, and does it stay so when it grows? | Work on a path that runs often, on data that grows, or with paid calls |
+| [API designer](personas/api-designer.md) | Can a caller use this interface correctly, and will it still work after the next change? | A new or changed interface: a web API, an event, a command, a file format |
 | [UI/UX reviewer, with a browser](personas/ui-ux-reviewer.md) | Can a person use this screen? | Any change that a user sees |
 | [Non-technical user](personas/non-technical-user.md) | Do I understand this without help? | Text for users, documents, a first-run flow |
 | [Context keeper](personas/context-keeper.md) | Are the project's own documents still true? | A pull request that changed behaviour or made a decision |
 
 **A new persona.** When no persona fits, write one in the same form as the files in `personas/`: who
-it is, its one question, four to six things to look at, what to read first, what to run (if it runs
+it is, its one question, about ten concrete things to look at, what to read first, what to run (if it runs
 things), and what it leaves to others. Give its text to the reviewer of that pull request, and
 name it in your status comment on the index issue, so that it can be proposed for the next version of
 the recipe. Do not add a file to the skill yourself.
@@ -144,8 +147,12 @@ PULL REQUEST: #<number> in <repository path>. Read it with `gh pr view <number>`
 `gh pr diff <number>`. If your persona runs things, run them only in your own copy of the branch at
 <path>, never in the executor's folder.
 
-WHAT IT MUST DO: kia-context/logs/PROGRESS.md, milestone M<..> (every milestone of this pull
-request): all its deliverables and its acceptance criteria. Read that part.
+WHAT IT MUST DO: <the file where the milestones are written; with Kia Context that is
+kia-context/logs/PROGRESS.md>, milestone M<..> (every milestone of this pull request): all its
+deliverables and its acceptance criteria. Read that part.
+
+WHERE THE PROJECT'S DOCUMENTS ARE: <the paths that this persona needs, for example the architecture
+document, the record of decisions, the project's rules>.
 
 YOUR PERSONA
 <the whole text of one file from references/personas/, or of a new persona in the same form>

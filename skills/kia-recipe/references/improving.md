@@ -58,6 +58,26 @@ bad afternoon is not a pattern.
 Also say what worked and should stay. A recipe that only ever gets new rules becomes too long to
 follow. A proposal to delete a rule is as welcome as one to add a rule.
 
+## Keep in step with Kia Context
+
+The recipe is built on Kia Context, and the two are separate projects. A change in Kia Context can
+need a change in the recipe, and a change in the recipe can need one in Kia Context. So check them
+against each other from time to time: when Kia Context gets a new version, and before each new
+version of the recipe.
+
+- **What the recipe takes from Kia Context:** the milestones with their deliverables and acceptance
+  criteria, the written decisions that a brief points to, the loop with its circuit breakers, and
+  the place for the report of a milestone.
+- **How to check:** read what changed in Kia Context. Then search the recipe for the file names and
+  the words that it takes from there, and see whether each one is still right.
+- **Keep the link loose.** A persona names no file of the project; it gives a direction, and the
+  planner puts the paths into the brief. Name a Kia Context file in the recipe only where the recipe
+  cannot work without it. The less the two know of each other's layout, the less often one breaks the
+  other.
+
+A mismatch is an observation like every other: write it down, propose the change, and the human
+decides.
+
 ## The human decides
 
 Show the proposals in one list, the most useful first. The human answers each one: yes, no, or

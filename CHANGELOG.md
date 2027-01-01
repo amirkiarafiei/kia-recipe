@@ -64,6 +64,14 @@ points replace parts of it.
   `kia-context/specs/DESIGN.md`, so that a new design can be tried.
 - Every agent may use any skill that the developer has installed and that fits its task. The recipe
   names no skill and needs none.
+- The personas have more detail: about ten concrete things to look at in each, where there were four
+  or five. Each says more exactly what it leaves to which other persona. A review by a second agent
+  found all of them too thin for a small model.
+- Two new personas: performance engineer and API designer. There are 14 now.
+- The personas name no file of the project and no file of Kia Context. The planner puts the paths
+  into the reviewer brief. So a change of the layout of Kia Context does not break a persona.
+- `improving.md` says that the recipe and Kia Context are checked against each other from time to
+  time.
 - README: Install and Use come first, and a new Support section lists the tools. Claude Code is
   supported; Codex and Antigravity are not checked yet.
 - New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
