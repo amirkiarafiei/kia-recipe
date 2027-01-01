@@ -30,7 +30,7 @@ You, the agent that reads this, are the **planner**.
 | **Mode** | Single-developer or multi-developer: one developer works on the repository with agents, or several developers do, each with an own planner. |
 | **Setup** | The plan of a train: the order of the milestones, the strategy, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
 | **Round** | One pass of review on a pull request, and the executor's answer to it. |
-| **Persona** | The direction of one reviewer: a short system prompt in its own file. A reviewer is an ordinary subagent with that prompt. |
+| **Persona** | The main direction of one reviewer: a short system prompt in its own file. A reviewer is an ordinary subagent with that prompt. |
 | **Index issue** | One issue on GitHub for each train. It holds the map of the train, the rules for working at the same time, and the comments through which the agents talk. The state of a train lives there, not in kiacontext. |
 
 **One milestone, one pull request.** A milestone is built, its pull request is opened and reviewed,

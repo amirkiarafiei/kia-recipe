@@ -1,6 +1,6 @@
 # Reviewers: personas, rounds and the reviewer brief
 
-A pull request is reviewed by several small agents. Each one looks in one direction. Several narrow
+A pull request is reviewed by several small agents. Each one has a main direction. Several narrow
 views at low cost often find more than one wide view at high cost, because a reviewer that is asked
 for everything checks nothing deeply. For a hard pull request, one or two bigger reviewers replace or
 join the small ones.
@@ -53,13 +53,15 @@ below.
 | [Context keeper](personas/context-keeper.md) | Are the project's own documents still true? | A pull request that changed behaviour or made a decision |
 
 **A new persona.** When no persona fits, write one in the same form as the files in `personas/`: who
-it is, its one question, about ten concrete things to look at, what to read first, what to run (if it runs
-things), and what it leaves to others. Give its text to the reviewer of that pull request, and
+it is, its one question, two or three sentences on what matters and why, a few examples that are
+marked as examples and not as a limit, what to read first, what to run (if it runs things), and what
+it leaves to others. Give the goal and the reason, not a list of checks: a reviewer that gets a list
+walks the list and stops there. Give its text to the reviewer of that pull request, and
 name it in your status comment on the index issue, so that it can be proposed for the next version of
 the recipe. Do not add a file to the skill yourself.
 
-A good persona is narrow, has a question that can be answered from the pull request, and overlaps
-little with the others. "General code quality" is not a persona.
+A good persona has one question that can be answered from the pull request, and overlaps little
+with the others. "General code quality" is not a persona.
 
 The set grows over time: from what the trains show, and from other projects that use reviewer
 subagents. Each addition is a proposal ([improving.md](improving.md)).
@@ -70,11 +72,20 @@ subagents. Each addition is a proposal ([improving.md](improving.md)).
   else is needed, and nothing else is given.
 - **Report findings only.** No praise, no summary of the diff, no style remarks unless the style hides
   a bug.
-- **For each finding:** the severity, the place (file and line), what is wrong, the evidence (what was
-  read or run), and a proposed fix.
+- **What a finding is:** something that the author would fix if they knew it, that the reviewer can
+  show with evidence, and that this work caused. A problem that was there before is a note of one
+  line, not a finding.
+- **For each finding:** the severity, the confidence, the place (file and line), what is wrong, the
+  evidence (what was read or run), and a proposed fix.
 - **Severity:** `blocker` (wrong result, lost data, a security hole, a criterion not met), `major`
   (will cause a bug or real cost soon), `minor` (worth a fix, not worth a round).
-- **At most seven findings**, the most severe first. "No findings" is a good answer when it is true.
+- **Confidence:** `high` (the reviewer saw it happen, or the text proves it), `medium` (likely, not
+  proven), `low` (a suspicion that is worth one look).
+- **Every finding, the most severe first.** There is no limit on the count. A reviewer does not hold
+  a finding back because it is small or because it is not sure: the severity and the confidence say
+  so. The filter comes after the reviewer: the executor answers each finding, and the planner
+  decides. "No findings" is a good answer when it is true.
+- **Outside its direction:** a serious problem that the reviewer sees there gets one line.
 - **Say what was not checked.**
 - **Never edit the code.** The executor fixes.
 
@@ -141,7 +152,8 @@ The setup names one of these ways.
 ## The reviewer brief
 
 ```markdown
-You review one pull request in one direction. You change no file of the pull request.
+You review one pull request. Your persona gives your main direction. You change no file of the
+pull request.
 
 PULL REQUEST: #<number> in <repository path>. Read it with `gh pr view <number>` and
 `gh pr diff <number>`. If your persona runs things, run them only in your own copy of the branch at
@@ -158,9 +170,14 @@ YOUR PERSONA
 <the whole text of one file from references/personas/, or of a new persona in the same form>
 
 RULES
-- Findings only: no praise, no summary. At most seven, the most severe first.
-- Each finding: severity (blocker, major, minor); file and line; what is wrong; the evidence (what you
-  read or ran, and what came out); a proposed fix.
+- Findings only: no praise, no summary.
+- A finding is something that the author would fix if they knew it, that you can show with evidence,
+  and that this pull request caused. A problem that was there before is a note of one line.
+- Each finding: severity (blocker, major, minor); confidence (high, medium, low); file and line; what
+  is wrong; the evidence (what you read or ran, and what came out); a proposed fix.
+- Report every finding, the most severe first. Do not hold one back because it is small or because
+  you are not sure: the severity and the confidence say so. The executor and the planner filter
+  after you.
 - "No findings" is a good answer when it is true. Do not invent one to look useful.
 - You may use any skill that is installed here and that fits your direction.
 - Say in one line what you did not check.

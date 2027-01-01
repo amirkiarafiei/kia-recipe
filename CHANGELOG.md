@@ -77,4 +77,20 @@ points replace parts of it.
 - New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
   hierarchy picture shows one pull request for each milestone.
 
+- The personas give a goal and a reason, not a list of checks. The list of about ten things to look
+  at, added earlier on the same day, is replaced by two or three sentences on what matters and why,
+  and by a few examples that are marked "examples, not a limit". The reason: the current guidance of
+  the model's maker says that a list of checks for work that needs judgment makes the result worse,
+  and the best review prompts of other projects say what a finding is and little about where to
+  look.
+- A persona is the main direction of a reviewer, and no longer the only one. A reviewer reports a
+  serious problem outside its direction in one line.
+- The reviewer brief says what a finding is: something that the author would fix if they knew it,
+  that is shown with evidence, and that this work caused. Each finding has a confidence. The limit
+  of seven findings is removed: a reviewer reports every finding, and the executor and the planner
+  filter after it.
+- Not tested yet: the owner decided that the three forms of a persona (the role and the question
+  only, the list of checks, the goal with examples) are compared on a pull request with planted
+  problems when the first project is built with the recipe.
+
 **Not yet approved for use.** The version stays 0.1.0. The owner approves it before the first train.
