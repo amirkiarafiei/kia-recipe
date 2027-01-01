@@ -11,17 +11,16 @@ general one, and give it the reviewer brief below with the text of one persona f
 
 ## Which reviewers, and how many
 
-**The planner decides, for each pull request.** No persona is fixed. Choose from what the
-milestone touches and from what it risks.
+**The planner decides, for each pull request:** which personas, and how many. No persona is fixed.
+Choose from what the milestone touches and from what it risks.
 
-A starting point, not a rule:
-
-| The pull request | Reviewers |
-|---|---|
-| Routine, with little risk | 2 or 3 |
-| Normal | 3 to 5 |
-| Hard or risky (security, money, data that cannot be made again, a core interface) | 1 or 2 reviewers on the middle model at high effort, each with one of the same personas, alone or together with small ones |
-
+- **Normally 1 to 5 reviewers.** Every reviewer more makes the work slower. Many reviews, like slow
+  end-to-end tests, can make the whole loop slow for no gain. Take the smallest number that covers
+  what the milestone risks.
+- **More than 5 only** when the human asks for it, or when you find it absolutely necessary.
+- **A hard or risky pull request** (security, money, data that cannot be made again, a core
+  interface): 1 or 2 reviewers on the middle model at high effort, each with one of the same
+  personas, alone or together with small ones.
 - **Choose from the work, not from habit.** A reviewer with nothing to look at wastes a round and
   teaches the executor to ignore reviews.
 - The planner names the personas in the executor brief. The executor may add one when the diff

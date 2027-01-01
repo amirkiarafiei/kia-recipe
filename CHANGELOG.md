@@ -46,5 +46,18 @@ points replace parts of it.
   `kia-context/logs/TRAINS.md` of the first draft, which the owner had not approved, is removed.
 - One quick milestone is not a train: no setup document and no index issue.
 - A second picture shows the hierarchy of a train, and the picture of the loop has less text.
+- The planner also decides the number of reviewers: normally 1 to 5, and more than 5 only when the
+  human asks or when it is absolutely necessary. Many reviews make the work slow.
+- The README lists the personas in a table with a link to each prompt.
+- The words: the three ways to build (solo, one lane, several lanes) are **strategies**. Work with
+  one developer or with several is a **mode**: single-developer or multi-developer. "Setup" means
+  only the approved plan of a train.
+- One milestone has one pull request. Two milestones share one only when both are small and cannot
+  be tested apart. A whole lane never goes into one pull request.
+- Slow checks, such as end-to-end tests, run once for each pull request, before the merge, and not
+  on every push.
+- Kia Context stays required. The README ends with a section on it.
+- New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
+  hierarchy picture shows one pull request for each milestone.
 
 **Not yet approved for use.** The version stays 0.1.0. The owner approves it before the first train.

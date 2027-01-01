@@ -3,7 +3,7 @@
 **A loop recipe to execute planned milestones with code agents. Built on
 [Kia Context](https://github.com/amirkiarafiei/kia-context).**
 
-![A train: the planner, two lanes with their executors, milestones and reviewers, and the observer](assets/hierarchy.drawio.png)
+![A train: the planner, two lanes with their executors, milestones, pull requests on GitHub and reviewers, and the observer](assets/hierarchy.drawio.png)
 
 Kia Context keeps what a project decided and what it plans. kia-recipe is one skill that tells your
 agent how to build the planned milestones: who builds, who reviews, who watches, and how the work
@@ -18,9 +18,9 @@ continues until all of it is done, without a new prompt from you for every step.
 | **Observer** | One free agent with no task | Walks around, finds blockers and waste, reports to the planner only, changes no file |
 
 A **train** is a group of milestones that are planned together and executed in one loop. A
-**milestone** is built as a whole and is never split. A pull request holds one milestone, or more
-than one whole milestone. A **lane** is a series of whole milestones that one executor carries from
-start to end.
+**milestone** is built as a whole and is never split. A pull request holds one milestone; two small
+milestones that cannot be tested apart may share one. A **lane** is a series of whole milestones
+that one executor carries from start to end.
 
 ## The loop
 
@@ -29,19 +29,30 @@ start to end.
 ## Reviewers
 
 A reviewer is an ordinary subagent with a short system prompt, its **persona**. Each persona is one
-file, so it works in every tool that can start a subagent. There are 12 to start with:
+file, so it works in every tool that can start a subagent. The planner chooses them for each pull
+request, normally 1 to 5. There are 12 to start with:
 
-product manager · systematic debugger · bug hunter · security engineer · system architect ·
-software designer · test engineer · database engineer · operations engineer · UI/UX reviewer with a
-browser · non-technical user · context keeper
+| Persona | Looks at |
+|---|---|
+| [Product manager](skills/kia-recipe/references/personas/product-manager.md) | What was asked and what was delivered |
+| [Systematic debugger](skills/kia-recipe/references/personas/systematic-debugger.md) | Runs it, and checks each claim |
+| [Bug hunter](skills/kia-recipe/references/personas/bug-hunter.md) | Edge cases, error paths, timing |
+| [Security engineer](skills/kia-recipe/references/personas/security-engineer.md) | Input from outside, rights, secrets |
+| [System architect](skills/kia-recipe/references/personas/system-architect.md) | Fit with the decided architecture |
+| [Software designer](skills/kia-recipe/references/personas/software-designer.md) | Names, structure, what can be deleted |
+| [Test engineer](skills/kia-recipe/references/personas/test-engineer.md) | Whether the tests would catch a mistake |
+| [Database engineer](skills/kia-recipe/references/personas/database-engineer.md) | Migrations, transactions, queries |
+| [Operations engineer](skills/kia-recipe/references/personas/operations-engineer.md) | Configuration, logs, deploy and rollback |
+| [UI/UX reviewer](skills/kia-recipe/references/personas/ui-ux-reviewer.md) | The screens, in a browser |
+| [Non-technical user](skills/kia-recipe/references/personas/non-technical-user.md) | Words and first steps, as a user sees them |
+| [Context keeper](skills/kia-recipe/references/personas/context-keeper.md) | Whether the project's documents are still true |
 
-The files are in [personas/](skills/kia-recipe/references/personas/).
+## Three strategies
 
-## Three setups
+The simplest strategy that works is the best one. Agents that build at the same time are the
+exception.
 
-The simplest setup that works is the best one. Agents that build at the same time are the exception.
-
-![Three setups](assets/setups.drawio.png)
+![Three strategies](assets/strategies.drawio.png)
 
 ## Install
 
@@ -60,9 +71,12 @@ Ask your agent:
 
 It reads the project, proposes a setup on one screen, and waits for your yes. Then it runs the loop.
 
-## Several developers
+## Two modes
 
-Each train has one **index issue** on GitHub. It holds the map (who builds which milestone, and how
+![Single-developer mode, and multi-developer mode with the index issue that keeps the developers in sync](assets/modes.drawio.png)
+
+A train runs in **single-developer mode** or in **multi-developer mode**. Each train has one
+**index issue** on GitHub. It holds the map (who builds which milestone, and how
 far it is), the rules for working at the same time, and the comments through which the agents of
 different developers talk. Kia Context keeps the context of the project; the index issue keeps the
 state of the train. The form is in [index.md](skills/kia-recipe/references/index.md).
@@ -73,5 +87,13 @@ Prototype, version 0.1.0. The recipe improves from what happens when it is used:
 down what went wrong and proposes changes. It never changes the recipe itself. Each new version needs
 your approval. The reasons behind the rules, with their sources, are in
 [evidence.md](skills/kia-recipe/references/evidence.md).
+
+## Compatibility with Kia Context
+
+![The human and the agent between Kia Context and kia-recipe](assets/kia-context.drawio.png)
+
+kia-recipe is built on [Kia Context](https://github.com/amirkiarafiei/kia-context) and needs it.
+Kia Context keeps what the project decided and what it plans; kia-recipe takes the planned
+milestones from it and says who builds them and how.
 
 License: MIT.

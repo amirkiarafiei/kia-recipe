@@ -14,7 +14,7 @@ It holds nothing about how a train runs.
 
 ## When there is one
 
-- **Every train has one**, with one developer or with several.
+- **Every train has one**, in single-developer mode and in multi-developer mode.
 - **One quick milestone has none.** It is not a train ([SKILL.md](../SKILL.md), "One quick
   milestone").
 - **Without GitHub:** keep the same body in a file that is not committed, in a folder that git
@@ -120,7 +120,7 @@ M7 is merged (#41), 2 rounds. The test database was slow to start; I added a wai
 The names or ids of the sessions that it started mean nothing on another machine. Keep them in your
 own notes, in a file that is not committed.
 
-## With one developer
+## In single-developer mode
 
 The same issue. "People" has one name, and "Areas" and "Claims" say "one developer". The comments
 are the record of the train: a new planner session reads them and knows where the train stands.

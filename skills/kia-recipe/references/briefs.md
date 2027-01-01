@@ -59,6 +59,8 @@ CONSTRAINTS
 
 VERIFICATION
 - The check command: <command>. It must pass.
+- The slow checks, such as end-to-end tests: <command>. Run them once, when the pull request is
+  ready, and not on every push.
 - Each acceptance criterion of this milestone is shown by a test or a command whose output you put into
   the pull request.
 

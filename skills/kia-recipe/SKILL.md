@@ -26,16 +26,19 @@ You, the agent that reads this, are the **planner**.
 | **Train** | A group of milestones that were planned together and are executed in one loop. The loop ends when the train is done or the human stops it. The next train starts with a new plan and a new yes. Trains are numbered T1, T2, … |
 | **Milestone** | As in kiacontext: a large piece of work in `kia-context/logs/PROGRESS.md`, with deliverables as checkboxes and numbered acceptance criteria. It is the unit of this recipe: it is built as a whole, and it is never split. |
 | **Lane** | A series of milestones that go in one direction, independent of the other lanes. A subagent carries a lane from start to end, or the planner itself, in its own folders. Most trains have no lane or one. Two or more lanes run at the same time only when that is earned. |
-| **Setup** | The plan of a train: the order of the milestones, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
+| **Strategy** | One of the three ways to build: solo, one lane, several lanes. |
+| **Mode** | Single-developer or multi-developer: one developer works on the repository with agents, or several developers do, each with an own planner. |
+| **Setup** | The plan of a train: the order of the milestones, the strategy, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
 | **Round** | One pass of review on a pull request, and the executor's answer to it. |
 | **Persona** | The direction of one reviewer: a short system prompt in its own file. A reviewer is an ordinary subagent with that prompt. |
 | **Index issue** | One issue on GitHub for each train. It holds the map of the train, the rules for working at the same time, and the comments through which the agents talk. The state of a train lives there, not in kiacontext. |
 
-**One milestone, one pull request.** A milestone is built, its pull request is opened and reviewed, its
-report is written in kiacontext, and then the next milestone starts. More than one milestone may share
-one pull request when the planner and the executor decide so. A part of a milestone never gets a pull
-request of its own. A milestone that looks too large for one pull request is badly sized: it is
-planned again with the human, in kiacontext. It is not cut here.
+**One milestone, one pull request.** A milestone is built, its pull request is opened and reviewed,
+its report is written in kiacontext, and then the next milestone starts. Two milestones may share
+one pull request only when both are small and cannot be tested apart; the planner decides. A whole
+lane never goes into one pull request. A part of a milestone never gets a pull request of its own. A
+milestone that looks too large for one pull request is badly sized: it is planned again with the
+human, in kiacontext. It is not cut here.
 
 ## The roles
 
@@ -60,15 +63,15 @@ three levels and use that vendor's models.
 
 *Effort* is the setting for how much a model thinks before it answers. Not every tool has it.
 
-## Rule zero: the simplest setup that works
+## Rule zero: the simplest strategy that works
 
-The best setup is one agent that builds in a line, and other agents that check its work. More agents
+The best strategy is one agent that builds in a line, and other agents that check its work. More agents
 that build at the same time is the exception, and it must be earned. The reasons and the sources are in
 [references/evidence.md](references/evidence.md). In short: agents that build with only a part of the
 context make decisions that do not fit together, and every handoff loses detail.
 
-Choose the first setup in this list that fits. Move to a setup with more agents only when you can say
-why with high confidence, and write that reason into the setup.
+Choose the first strategy in this list that fits. Move to a strategy with more agents only when you
+can say why with high confidence, and write that reason into the setup.
 
 1. **Solo.** The planner builds the milestone itself. Reviewers review the pull request. The planner
    merges. This is the default.
@@ -80,7 +83,7 @@ why with high confidence, and write that reason into the setup.
    hold: the lanes touch different folders; what the lanes share is already merged before
    the lanes start; no lane needs a result of another lane to continue; and each lane is long.
 
-The observer looks in every setup, also with one lane or with none, at the points that the setup
+The observer looks with every strategy, also with one lane or with none, at the points that the setup
 names. With several lanes it looks more often.
 
 Agents that only read can always run at the same time: reviewers and the observer change nothing. A
@@ -146,6 +149,8 @@ is done.
    true:
    - each acceptance criterion of each milestone in the pull request is shown with evidence there;
    - the project's check command passes on the head of the branch, run now and not taken on trust;
+   - the slow checks, such as end-to-end tests, pass. They run once for each pull request, before
+     the merge, and not on every push;
    - each finding of severity blocker or major is closed, or it was left "open, for the planner" and
      you decide it now, with your reason written on the pull request;
    - the executor's list "decisions I made" holds nothing that the human must decide;
@@ -195,11 +200,15 @@ branch with work that is not merged, unless the human says so.
 
 Never pass a stop by changing a test, a criterion or a check.
 
-## Several developers on one repository
+## The two modes
 
-kiacontext is in the repository, so every developer has it. Each developer runs an own planner, with
-an own setup and own lanes. The index issue of the train is what connects them: one map, one set of
-rules, and one place where their agents talk.
+**Single-developer mode.** One developer works on the repository with agents. The index issue is
+the record of the train.
+
+**Multi-developer mode.** Several developers work on one repository. kiacontext is in the repository,
+so every developer has it. Each developer runs an own planner, with an own setup and own lanes. The
+index issue of the train is what connects them: one map, one set of rules, and one place where their
+agents talk. In this mode:
 
 - Build only inside your own area. The index issue lists the folders of each lane.
 - Claim a shared number before you use it: a milestone, a decision, an open question, a migration.

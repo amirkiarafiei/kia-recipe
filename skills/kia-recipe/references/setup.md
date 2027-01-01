@@ -9,10 +9,10 @@ The unit is the milestone. There is nothing smaller in this recipe.
 
 - **A milestone is built as a whole.** One branch, one pull request, one review, one report in
   `PROGRESS.md`. Then the next milestone starts. A milestone is never split into parts.
-- **One milestone, one pull request** is the normal case. More than one milestone shares a pull
-  request when the planner and the executor decide so, for example when they change the same files.
-  The setup says what is planned. An executor may propose another grouping of whole milestones; the
-  planner decides.
+- **One milestone, one pull request** is the normal case. Two milestones share a pull request only
+  when both are small and cannot be tested apart. A whole lane never goes into one pull request. The
+  setup says what is planned. An executor may propose to join two whole milestones; the planner
+  decides.
 - **Check the size before the train leaves.** A milestone is more than a single issue. And it is
   small enough that the team of reviewers can review its pull request properly. A milestone that
   looks so large that it would need more than one pull request is badly sized. Do not cut it in the
@@ -20,7 +20,7 @@ The unit is the milestone. There is nothing smaller in this recipe.
 - **Keep the order of the dependencies.** A milestone never starts before the milestones it needs
   are merged, or are built before it in the same pull request.
 
-## How to choose between solo, one lane and several lanes
+## How to choose the strategy: solo, one lane or several lanes
 
 Answer these questions for the train. Write the answers into the setup.
 
@@ -62,11 +62,12 @@ work that does not fit together.
 ## Train T<n>: <short name>
 
 **Milestones:** M.. to M.. (`kia-context/logs/PROGRESS.md`)   **Recipe version:** 0.1.0
+**Mode:** <single-developer | multi-developer>
 **Proposed on:** <date>   **Approved by the human on:** <date, or "waiting">
 
 ### Milestones, in order
 
-| Milestone | Lane | Setup | Executor (one for each lane) | Reviewers (a first idea) | Depends on |
+| Milestone | Lane | Strategy | Executor (one for each lane) | Reviewers (a first idea) | Depends on |
 |---|---|---|---|---|---|
 | M5 <name> | — | solo | planner | product manager, system architect, test engineer | — |
 | M6 <name> | A | one lane | strong model, medium | systematic debugger, bug hunter, security engineer | M5 |
@@ -74,9 +75,10 @@ work that does not fit together.
 The reviewers in the table are a first idea. The planner chooses them for each pull request, from
 what the milestone touches and risks (references/reviewers.md).
 
-Each milestone has its own pull request. <Or: M7 and M8 share one pull request, because …>
+Each milestone has its own pull request. <Or: M7 and M8 share one pull request, because both are
+small and cannot be tested apart.>
 
-### Why this setup
+### Why this strategy
 <Two to five lines. For each milestone that is not solo: why the handoff is safe. For lanes at the
 same time: the folders each lane owns, what they share and where it is merged, the merge order.>
 
@@ -98,7 +100,9 @@ how you start it again, and when it expires. Or: "no schedule; the human starts 
 addition to the stops of the recipe.>
 
 ### Facts the loop reads
-- Check command: <the one command that runs the project's checks>
+- Check command: <the one command that runs the project's fast checks>
+- Slow checks: <the command for end-to-end tests and other slow checks. They run once for each pull
+  request, before the merge, and not on every push>
 - Index issue: <#number, after the yes | with no GitHub: the local file that holds the same body>
 - The planner's own notes (the sessions that it started): <a local file that is not committed>
 - Folder of the installed skill: <path>
