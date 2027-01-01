@@ -8,7 +8,7 @@ Each train has one issue on GitHub, with the label `index`. It does three things
 | **The rules** | How several developers work on one repository at the same time without overlap |
 | **The channel** | What the agents tell each other. Agents of different developers run on different machines and cannot message each other, so the issue is where they talk |
 
-It is also where the state of a train lives between two sessions of the planner. kiacontext holds the
+It is also where the state of a train lives between two sessions of the planner. Kia Context holds the
 context of the project: what was decided, what is planned, and the report of each finished milestone.
 It holds nothing about how a train runs.
 
@@ -54,7 +54,8 @@ issue is `Train T<n>: <goal>`. The template also lists the status words and the 
 After the human's yes to the setup:
 
 1. If the train has no index issue yet, open one from the template
-   (`gh issue create --title "Train T<n>: <goal>" --label index --body-file <file>`). With several
+   (`gh issue create --title "Train T<n>: <goal>" --label index --body-file <file>`). If the label
+   does not exist yet, make it first (`gh label create index`). With several
    developers there is one issue for all of them: the first planner opens it, and the others add
    their rows.
 2. Post your approved setup as your first comment, of the kind `status`. It stays there as the
@@ -66,11 +67,11 @@ After the human's yes to the setup:
 - **Areas.** Each lane owns folders, and the body lists them. A file outside your area is not
   edited: ask its owner in a comment.
 - **Claims.** Some things are shared and numbered: the numbers of milestones, of decisions and of
-  open questions in kiacontext, and the numbers of migrations. kiacontext never renumbers, so two
+  open questions in Kia Context, and the numbers of migrations. Kia Context never renumbers, so two
   developers must not take the same number. Before you use a number, read the newest comments, then
   post a `claim` comment with the exact numbers ("D31 to D33, migration 0012"). The earlier comment
   wins. A planner that finds its number taken claims other numbers.
-- **Files of kiacontext that grow at the end** (`PROGRESS.md`, `BRAINSTORM.md`): add your own
+- **Files of Kia Context that grow at the end** (`PROGRESS.md`, `BRAINSTORM.md`): add your own
   entries, and never rewrite an entry of another developer. When two branches both added entries,
   keep both.
 - **After a merge of another developer**, take the new main branch before your own pull request is

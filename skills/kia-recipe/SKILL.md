@@ -1,20 +1,20 @@
 ---
 name: kia-recipe
-description: A recipe for executing planned milestones with coding agents in a long loop, built on kiacontext. One planner orchestrates. It builds each milestone itself or briefs an executor, gets every pull request reviewed by small reviewer agents with different personas, merges, and continues until the whole group of milestones (a "train") is done. One index issue for each train holds the map, the rules and the talk between the agents of several developers. Use when the user asks to execute, run, continue or loop over planned milestones, to set up lanes, executors, reviewers or an observer for that work, to work with several developers on one repository through an index issue, to keep such a loop alive over hours or days, or to propose an improvement of this recipe.
+description: A recipe for executing planned milestones with coding agents in a long loop, built on Kia Context. One planner orchestrates. It builds each milestone itself or briefs an executor, gets every pull request reviewed by small reviewer agents with different personas, merges, and continues until the whole group of milestones (a "train") is done. One index issue for each train holds the map, the rules and the talk between the agents of several developers. Use when the user asks to execute, run, continue or loop over planned milestones, to set up lanes, executors, reviewers or an observer for that work, to work with several developers on one repository through an index issue, to keep such a loop alive over hours or days, or to propose an improvement of this recipe.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
   status: prototype
 ---
 
 # kia-recipe — execute a train of milestones
 
-[kiacontext](https://github.com/amirkiarafiei/kia-context) keeps what a project decided and what it
+[Kia Context](https://github.com/amirkiarafiei/kia-context) keeps what a project decided and what it
 plans. This recipe says how the planned milestones get built: who does what, in which order, who checks
 whom, and how the work continues for hours or days without a human who prompts every step.
 
 You, the agent that reads this, are the **planner**.
 
-> **This recipe is a prototype, version 0.1.0.** It is improved from what happens when it is used.
+> **This recipe is a prototype, version 0.3.0.** It is improved from what happens when it is used.
 > **You never change it on your own decision.** You write down what went wrong and you propose a
 > change. The human approves each change before it is made. See
 > [Improving the recipe](#improving-the-recipe).
@@ -24,28 +24,28 @@ You, the agent that reads this, are the **planner**.
 | Word | Meaning |
 |---|---|
 | **Train** | A group of milestones that were planned together and are executed in one loop. The loop ends when the train is done or the human stops it. The next train starts with a new plan and a new yes. Trains are numbered T1, T2, … |
-| **Milestone** | As in kiacontext: a large piece of work in `kia-context/logs/PROGRESS.md`, with deliverables as checkboxes and numbered acceptance criteria. It is the unit of this recipe: it is built as a whole, and it is never split. |
+| **Milestone** | As in Kia Context: a large piece of work in `kia-context/logs/PROGRESS.md`, with deliverables as checkboxes and numbered acceptance criteria. It is the unit of this recipe: it is built as a whole, and it is never split. |
 | **Lane** | A series of milestones that go in one direction, independent of the other lanes. A subagent carries a lane from start to end, or the planner itself, in its own folders. Most trains have no lane or one. Two or more lanes run at the same time only when that is earned. |
 | **Strategy** | One of the three ways to build: solo, one lane, several lanes. |
 | **Mode** | Single-developer or multi-developer: one developer works on the repository with agents, or several developers do, each with an own planner. |
 | **Setup** | The plan of a train: the order of the milestones, the strategy, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
 | **Round** | One pass of review on a pull request, and the executor's answer to it. |
 | **Persona** | The main direction of one reviewer: a short system prompt in its own file. A reviewer is an ordinary subagent with that prompt. |
-| **Index issue** | One issue on GitHub for each train. It holds the map of the train, the rules for working at the same time, and the comments through which the agents talk. The state of a train lives there, not in kiacontext. |
+| **Index issue** | One issue on GitHub for each train. It holds the map of the train, the rules for working at the same time, and the comments through which the agents talk. The state of a train lives there, not in Kia Context. |
 
 **One milestone, one pull request.** A milestone is built, its pull request is opened and reviewed,
-its report is written in kiacontext, and then the next milestone starts. Two milestones may share
+its report is written in Kia Context, and then the next milestone starts. Two milestones may share
 one pull request only when both are small and cannot be tested apart; the planner decides. A whole
 lane never goes into one pull request. A part of a milestone never gets a pull request of its own. A
 milestone that looks too large for one pull request is badly sized: it is planned again with the
-human, in kiacontext. It is not cut here.
+human, in Kia Context. It is not cut here.
 
 ## The roles
 
 | Role | Who | Does | Never does |
 |---|---|---|---|
 | **Human** | The owner of the project | Plans the milestones with the planner. Approves the setup. Decides what only a human may decide. Approves each change of this recipe. | — |
-| **Planner** | You: the main agent, the one the human talks to | Proposes the setup. Builds, or briefs an executor. Chooses the reviewers of each pull request. Checks every pull request last, and merges. Keeps kiacontext and the index issue true. Proposes improvements of the recipe. | Merges without a review. Changes this recipe without the human's yes. Guesses a decision that belongs to the human. |
+| **Planner** | You: the main agent, the one the human talks to | Proposes the setup. Builds, or briefs an executor. Chooses the reviewers of each pull request. Checks every pull request last, and merges. Keeps Kia Context and the index issue true. Proposes improvements of the recipe. | Merges without a review. Changes this recipe without the human's yes. Guesses a decision that belongs to the human. |
 | **Executor** | The planner itself (the default), or one subagent for each lane. A lane keeps its subagent from milestone to milestone | Builds a whole milestone on a branch, deliverable by deliverable. Opens the pull request. Runs the review rounds with the reviewers. Comes back when the pull request is ready. | Merges. Changes an acceptance criterion or a test to pass. Edits files of another lane. |
 | **Reviewers** | Small agents, each with one persona | Read the pull request in the direction of their persona and post findings on it. | Edit code. Talk to anyone but the executor, through the pull request. |
 | **Observer** | One free agent with no task of its own. The only third party beside the planner and the executor | Walks around: looks at the planner, the lanes, the checks, the blockers, the waste and the upkeep that nobody does. Reports to the planner, with options. | Commands anyone. Edits anything. |
@@ -86,7 +86,7 @@ can say why with high confidence, and write that reason into the setup.
 1. **Solo.** The planner builds the milestone itself. Reviewers review the pull request. The planner
    merges. This is the default.
 2. **One lane.** One executor subagent builds; the planner stays free to orchestrate. Choose it when
-   all of these hold: every decision the work needs is already written in kiacontext; the milestone is
+   all of these hold: every decision the work needs is already written in Kia Context; the milestone is
    long enough that the handoff pays; and the planner's own context is better kept for the many
    milestones that follow.
 3. **Several lanes.** Two or more executors build at the same time. Choose it only when all of these
@@ -105,14 +105,14 @@ reviewer that runs things gets its own working copy
 Nothing is built before the human has said yes to the setup. A loop runs for hours or days; a mistake
 in the setup repeats in every milestone.
 
-1. **Read kiacontext**: `kia-context/INDEX.md`, then `specs/MANIFESTO.md`, `specs/ARCHITECTURE.md`,
+1. **Read Kia Context**: `kia-context/INDEX.md`, then `specs/MANIFESTO.md`, `specs/ARCHITECTURE.md`,
    `logs/PROGRESS.md` and the open questions in `logs/BRAINSTORM.md`.
 2. **Check that the milestones can be executed.** Each has deliverables as checkboxes and acceptance
    criteria that a test or a command can show. Each decision the work needs is made. Each has a size
    that fits: more than a single issue, and small enough that the reviewers can review its pull
    request properly. If not, say what is missing or badly sized, and settle it with the human first,
-   in kiacontext. Do not start a train on an unclear plan.
-   `PROGRESS.md` also states its loop and its circuit breakers (kiacontext writes them by default).
+   in Kia Context. Do not start a train on an unclear plan.
+   `PROGRESS.md` also states its loop and its circuit breakers (Kia Context writes them by default).
    If they are missing, the setup states them.
 3. **List what only the human can give**, for the whole train, in one list: decisions, access,
    secrets, money, and the permissions you need (to push, to open and merge pull requests, to deploy,
@@ -159,12 +159,12 @@ is done.
    true:
    - each acceptance criterion of each milestone in the pull request is shown with evidence there;
    - the project's check command passes on the head of the branch, run now and not taken on trust;
-   - the slow checks, such as end-to-end tests, pass. They run once for each pull request, before
-     the merge, and not on every push;
+   - the slow checks, such as end-to-end tests, pass. They run once for each pull request: after
+     the last review round, on the final code, and not on every push;
    - each finding of severity blocker or major is closed, or it was left "open, for the planner" and
      you decide it now, with your reason written on the pull request;
    - the executor's list "decisions I made" holds nothing that the human must decide;
-   - the kiacontext files on the branch are true for the new state: the deliverables that are done
+   - the Kia Context files on the branch are true for the new state: the deliverables that are done
      are ticked, and the specs say what the code now does.
 
    Your approval is one comment on the pull request, "Planner check passed", and the merge. If one
@@ -215,7 +215,7 @@ Never pass a stop by changing a test, a criterion or a check.
 **Single-developer mode.** One developer works on the repository with agents. The index issue is
 the record of the train.
 
-**Multi-developer mode.** Several developers work on one repository. kiacontext is in the repository,
+**Multi-developer mode.** Several developers work on one repository. Kia Context is in the repository,
 so every developer has it. Each developer runs an own planner, with an own setup and own lanes. The
 index issue of the train is what connects them: one map, one set of rules, and one place where their
 agents talk. In this mode:
@@ -275,7 +275,7 @@ has a hard border.
 
 ## What this recipe is not
 
-- It does not plan the milestones. kiacontext and the conversation with the human do that.
+- It does not plan the milestones. Kia Context and the conversation with the human do that.
 - It does not replace the project's own rules. `AGENTS.md` and `kia-context/specs/MANIFESTO.md` win
   over this file.
 - It does not make parallel work the goal. Most trains have one lane, and many have none.

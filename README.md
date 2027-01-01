@@ -109,9 +109,11 @@ Codex and Antigravity are not checked yet. The work is in
 
 ## Status
 
-Prototype, version 0.1.0. The recipe improves from what happens when it is used: the planner writes
+Prototype, version 0.3.0. The recipe improves from what happens when it is used: the planner writes
 down what went wrong and proposes changes. It never changes the recipe itself. Each new version needs
 your approval. The reasons behind the rules, with their sources, are in
 [evidence.md](skills/kia-recipe/references/evidence.md).
+
+References: [REFERENCES.md](REFERENCES.md).
 
 License: MIT.

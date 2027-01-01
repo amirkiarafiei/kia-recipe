@@ -79,7 +79,7 @@ marks as experimental without saying so in the setup.
 - **Several lanes need separate working copies.** Two executors in one folder overwrite each other.
   Give each lane its own worktree.
 - **Reviewers that only read** use the diff of the pull request and need no copy.
-- **Reviewers that run things** (the systematic debugger, the UI/UX reviewer) get their own copy of
+- **Reviewers that run things** (their persona has a "Run" part) get their own copy of
   the pushed branch, for example with `git worktree add --detach <folder> origin/<branch>`. The one
   who starts them makes the copy and removes it after the round. No reviewer runs things in the
   executor's folder.

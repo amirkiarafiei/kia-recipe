@@ -92,6 +92,8 @@ Only after the yes, and only for the approved proposals:
    persona or default, the first for a change of a role or of the loop.
 3. Add an entry to `CHANGELOG.md` in the repository of the recipe: the version, the date, each
    change in one line, and the train that led to it.
-4. Commit, push and publish only when the human asks for it.
+4. Commit, push and publish only when the human asks for it. A release is a branch
+   `release/v<version>`, a tag with exactly the name `v<version>`, and a release on GitHub that is
+   made from that tag.
 5. A project gets the new version when the human installs it there. A train that is running keeps
    the version it started with; write the version into the setup.

@@ -26,7 +26,7 @@ Answer these questions for the train. Write the answers into the setup.
 
 | Question | Solo | One lane | Several lanes |
 |---|---|---|---|
-| Is every decision the work needs already written in kiacontext? | Not needed | Yes | Yes |
+| Is every decision the work needs already written in Kia Context? | Not needed | Yes | Yes |
 | Could you write the brief without "and also remember that …" lines? | Not needed | Yes | Yes |
 | Is the milestone long enough that passing it to another agent saves more than it costs? | No, or not sure | Yes | Yes, each lane |
 | Do the lanes touch different folders, with no shared file? | Not needed | Not needed | Yes, and each lane has a list of the folders it owns |
@@ -61,7 +61,7 @@ work that does not fit together.
 ```markdown
 ## Train T<n>: <short name>
 
-**Milestones:** M.. to M.. (`kia-context/logs/PROGRESS.md`)   **Recipe version:** 0.1.0
+**Milestones:** M.. to M.. (`kia-context/logs/PROGRESS.md`)   **Recipe version:** 0.3.0
 **Mode:** <single-developer | multi-developer>
 **Proposed on:** <date>   **Approved by the human on:** <date, or "waiting">
 
@@ -89,7 +89,7 @@ same time: the folders each lane owns, what they share and where it is merged, t
 
 ### Observer
 <When it looks: after the first merged milestone, then every <k> milestones; with several lanes, at
-each opened pull request.>
+each opened pull request. Where the transcripts of the agents can be read, or that they cannot.>
 
 ### Keeping the loop alive
 <The schedule (tool and interval) and the wake-up prompt from references/loop.md. How it is stopped,

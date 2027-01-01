@@ -37,7 +37,7 @@ different folders, shared parts that are already merged, and independent work.
   keep a context small ("Subagents for context isolation"); and about agents that are left alone
   with a goal: "they may cheat in ways that we cannot anticipate".
 
-**In the recipe:** the six-field brief that points at the kiacontext files; the list "decisions I
+**In the recipe:** the six-field brief that points at the Kia Context files; the list "decisions I
 made" in every pull request; reuse of the session that wrote the code; the planner's own check that
 runs the checks again; the rule never to change a test or a criterion to pass.
 

@@ -72,9 +72,9 @@ subagents. Each addition is a proposal ([improving.md](improving.md)).
   else is needed, and nothing else is given.
 - **Report findings only.** No praise, no summary of the diff, no style remarks unless the style hides
   a bug.
-- **What a finding is:** something that the author would fix if they knew it, that the reviewer can
-  show with evidence, and that this work caused. A problem that was there before is a note of one
-  line, not a finding.
+- **What a finding is:** something that the author would fix if they knew it, and that this work
+  caused. The reviewer gives the evidence that it has. A thing that it suspects and could not prove
+  is still a finding, with the confidence `low`.
 - **For each finding:** the severity, the confidence, the place (file and line), what is wrong, the
   evidence (what was read or run), and a proposed fix.
 - **Severity:** `blocker` (wrong result, lost data, a security hole, a criterion not met), `major`
@@ -85,7 +85,9 @@ subagents. Each addition is a proposal ([improving.md](improving.md)).
   a finding back because it is small or because it is not sure: the severity and the confidence say
   so. The filter comes after the reviewer: the executor answers each finding, and the planner
   decides. "No findings" is a good answer when it is true.
-- **Outside its direction:** a serious problem that the reviewer sees there gets one line.
+- **Notes:** a serious problem outside its direction, and a problem that was there before this
+  work, get one line each under "Notes", after the findings. A note is not a finding: the executor
+  does not answer it, and it names the serious notes in its report to the planner.
 - **Say what was not checked.**
 - **Never edit the code.** The executor fixes.
 
@@ -95,7 +97,7 @@ subagents. Each addition is a proposal ([improving.md](improving.md)).
    on it.
 2. **The executor answers on the pull request**, finding by finding: *fixed* (with the commit), or
    *not taken* (with the reason). It fixes every blocker and major that is right. Minors are fixed
-   when cheap, and listed when not.
+   when cheap, and listed when not. Several minors of one kind may get one answer.
 3. **Round 2.** Only the reviewers with a blocker or a major look again, and only at their own
    findings and at what the fixes changed. Use the same reviewer session when it still exists; it
    knows what it meant.
@@ -116,23 +118,22 @@ subagents. Each addition is a proposal ([improving.md](improving.md)).
 
 ## Where the review happens
 
-On the pull request. Every finding and every answer is a comment there (`gh pr comment`,
-`gh pr review`). The pull request is the meeting room: the executor and the reviewers meet in it
+On the pull request. Every finding and every answer is a comment there (`gh pr comment`). The pull request is the meeting room: the executor and the reviewers meet in it
 without the planner, and the planner reads it once at the end.
 
 With no remote repository, use a file `reviews/<milestone>.md` on the branch in the same way, and
-delete it before the merge.
+delete it before the merge. The one who starts the reviewers then names the branch in the brief in
+place of the pull request, gets each review back as text, and writes it into the file.
 
-A reviewer that only reads uses the diff. A reviewer that runs things (the systematic debugger, the
-UI/UX reviewer, sometimes the test engineer) works in its own copy of the branch, never in the
-executor's folder ([sessions.md](sessions.md)).
+A reviewer that only reads uses the diff. A reviewer that runs things (its persona has a "Run"
+part) works in its own copy of the branch, never in the executor's folder ([sessions.md](sessions.md)).
 
 ## Who starts the reviewers
 
 The setup names one of these ways.
 
 - **Nested** (the tool lets a subagent start subagents): the executor starts the reviewers, with the
-  brief below (it fills in the blanks and changes nothing else), and returns to the planner only
+  brief below (it fills in the blanks and keeps the persona and the rules as they are), and returns to the planner only
   when the pull request is ready. This keeps the whole review loop away from the planner. Use it
   where the tool allows it.
 - **Switchboard** (the tool does not allow it): the executor opens the pull request and ends its turn
@@ -171,13 +172,19 @@ YOUR PERSONA
 
 RULES
 - Findings only: no praise, no summary.
-- A finding is something that the author would fix if they knew it, that you can show with evidence,
-  and that this pull request caused. A problem that was there before is a note of one line.
-- Each finding: severity (blocker, major, minor); confidence (high, medium, low); file and line; what
-  is wrong; the evidence (what you read or ran, and what came out); a proposed fix.
-- Report every finding, the most severe first. Do not hold one back because it is small or because
-  you are not sure: the severity and the confidence say so. The executor and the planner filter
-  after you.
+- A finding is something that the author would fix if they knew it, and that this pull request
+  caused.
+- Each finding: severity; confidence; file and line; what is wrong; the evidence (what you read or
+  ran, and what came out); a proposed fix.
+- Severity: blocker (a wrong result, lost data, a security hole, a criterion that is not met); major
+  (it will cause a bug or a real cost soon); minor (worth a fix, not worth a round).
+- Confidence: high (you saw it happen, or the text proves it); medium (likely, not proven); low (a
+  suspicion that is worth one look).
+- Report every finding, the most severe first. Do not hold one back because it is small, or because
+  you could not prove it: give it the right severity and confidence. The executor and the planner
+  filter after you.
+- After the findings, under "Notes", one line each: a serious problem outside your direction, and a
+  problem that was there before this pull request. Nobody must answer a note.
 - "No findings" is a good answer when it is true. Do not invent one to look useful.
 - You may use any skill that is installed here and that fits your direction.
 - Say in one line what you did not check.
@@ -192,4 +199,5 @@ A bigger reviewer gets the same brief and the same persona file. Only its model 
 
 **For round 2 and later**, the same reviewer gets: "The executor answered your findings on the pull
 request. Check each answer and each fix. Report only: which of your findings are closed, which are
-still open and why, and any new blocker that the fixes created."
+still open and why, and any new blocker or major that the fixes created. If the executor refused a
+finding and you still disagree, say so once; after that the planner decides it."

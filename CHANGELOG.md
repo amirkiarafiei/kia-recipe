@@ -3,38 +3,46 @@
 Each version of the recipe is approved by the owner before it is made
 (`skills/kia-recipe/references/improving.md`).
 
-## 0.1.0 — 2026-12-31
+## 0.3.0 — 2027-01-01
 
-The first prototype, written from the owner's way of working and from the sources in
-`skills/kia-recipe/references/evidence.md`. Not yet used on a train.
+The first release. The recipe is still a prototype: it has not been used on a train yet.
 
-- The words: train, milestone, lane, setup, round.
-- Five roles: human, planner, executor, reviewers, principal.
-- Three setups: solo (the default), one lane, several lanes.
-- The setup is approved by the human before a train starts.
-- The loop, the planner's check before a merge, and the stops.
-- 17 reviewer lenses, and the form of a new lens.
-- The wake-up prompt and the state file `kia-context/logs/TRAINS.md`.
-- Sessions: reuse, start fresh, fork, retire.
-- The planner proposes improvements and never edits the recipe.
+- The personas give a goal and a reason, not a list of checks. The list of about ten things to look
+  at, added earlier on the same day, is replaced by two or three sentences on what matters and why,
+  and by a few examples that are marked "examples, not a limit". The reason: the current guidance of
+  the model's maker says that a list of checks for work that needs judgment makes the result worse,
+  and the best review prompts of other projects say what a finding is and little about where to
+  look.
+- A persona is the main direction of a reviewer, and no longer the only one. A reviewer reports a
+  serious problem outside its direction in one line.
+- The reviewer brief says what a finding is: something that the author would fix if they knew it,
+  and that this work caused. Each finding has a confidence. The limit
+  of seven findings is removed: a reviewer reports every finding, and the executor and the planner
+  filter after it.
+- Not tested yet: the owner decided that the three forms of a persona (the role and the question
+  only, the list of checks, the goal with examples) are compared on a pull request with planted
+  problems when the first project is built with the recipe.
+- After a review of the whole recipe by an agent of another vendor:
+  - the reviewer brief now says what each severity and each confidence means, because a reviewer
+    sees only its brief;
+  - a thing that a reviewer suspects and could not prove is a finding with the confidence `low`;
+  - notes (a serious problem outside the direction, a problem that was there before) have their own
+    place after the findings, and the executor names the serious ones to the planner;
+  - the slow checks run once, after the last review round, on the final code;
+  - round 2 also reports a new major, and a reviewer may insist on a refused finding once;
+  - every reviewer whose persona has a "Run" part gets its own copy of the branch;
+  - the executor passes to its reviewers the paths and commands that they need;
+  - the review without a remote repository says who writes the review file;
+  - the observer never copies a secret into its report;
+  - small points: the label of the index issue, the limits in the wake-up prompt, the place of the
+    transcripts in the setup, one spelling of "Kia Context".
+- `REFERENCES.md` lists the sources, and the README links to it.
+- A release is a branch `release/v<version>`, a tag `v<version>` and a release on GitHub.
 
-**Corrected on 2026-12-31, on the owner's instruction, before any approval.** The first draft cut a
-milestone into smaller units of work, each with its own pull request. That was wrong, and it is
-removed. The unit is the milestone: it is built as a whole, with one pull request, one review and
-one report, and it is never split. More than one whole milestone may share a pull request. A milestone
-that is too large for one pull request is planned again with the human.
+## 0.2.0 — 2027-01-01
 
-**Decided by the owner late on 2026-12-31.**
-
-- The license is MIT.
-- There are three parties and no more: the planner, the executor, and one observer (named
-  "principal" in this draft). The observer changes no file. The planner decides what is done about
-  each of its points: it tells the executor of that lane, or it does the fix itself.
-- Work of several developers on one repository, with an index, belongs to this recipe and not to
-  kiacontext, which holds context only. That part was written on 2027-01-01 (below).
-
-**Changed on 2027-01-01, on the owner's decisions.** The list above describes the first draft; these
-points replace parts of it.
+Not released. The state of the repository at commit `7c17e7d`, after the owner's decisions of that
+day. The list of 0.1.0 describes the first draft; these points replace parts of it.
 
 - The free agent is named **observer**. It is the only third party, and it changes no file.
 - A reviewer is an ordinary subagent with a **persona**: a short system prompt in its own file. There
@@ -77,20 +85,34 @@ points replace parts of it.
 - New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
   hierarchy picture shows one pull request for each milestone.
 
-- The personas give a goal and a reason, not a list of checks. The list of about ten things to look
-  at, added earlier on the same day, is replaced by two or three sentences on what matters and why,
-  and by a few examples that are marked "examples, not a limit". The reason: the current guidance of
-  the model's maker says that a list of checks for work that needs judgment makes the result worse,
-  and the best review prompts of other projects say what a finding is and little about where to
-  look.
-- A persona is the main direction of a reviewer, and no longer the only one. A reviewer reports a
-  serious problem outside its direction in one line.
-- The reviewer brief says what a finding is: something that the author would fix if they knew it,
-  that is shown with evidence, and that this work caused. Each finding has a confidence. The limit
-  of seven findings is removed: a reviewer reports every finding, and the executor and the planner
-  filter after it.
-- Not tested yet: the owner decided that the three forms of a persona (the role and the question
-  only, the list of checks, the goal with examples) are compared on a pull request with planted
-  problems when the first project is built with the recipe.
+## 0.1.0 — 2026-12-31
 
-**Not yet approved for use.** The version stays 0.1.0. The owner approves it before the first train.
+Not released.
+
+The first prototype, written from the owner's way of working and from the sources in
+`skills/kia-recipe/references/evidence.md`. Not yet used on a train.
+
+- The words: train, milestone, lane, setup, round.
+- Five roles: human, planner, executor, reviewers, principal.
+- Three setups: solo (the default), one lane, several lanes.
+- The setup is approved by the human before a train starts.
+- The loop, the planner's check before a merge, and the stops.
+- 17 reviewer lenses, and the form of a new lens.
+- The wake-up prompt and the state file `kia-context/logs/TRAINS.md`.
+- Sessions: reuse, start fresh, fork, retire.
+- The planner proposes improvements and never edits the recipe.
+
+**Corrected on 2026-12-31, on the owner's instruction, before any approval.** The first draft cut a
+milestone into smaller units of work, each with its own pull request. That was wrong, and it is
+removed. The unit is the milestone: it is built as a whole, with one pull request, one review and
+one report, and it is never split. More than one whole milestone may share a pull request. A milestone
+that is too large for one pull request is planned again with the human.
+
+**Decided by the owner late on 2026-12-31.**
+
+- The license is MIT.
+- There are three parties and no more: the planner, the executor, and one observer (named
+  "principal" in this draft). The observer changes no file. The planner decides what is done about
+  each of its points: it tells the executor of that lane, or it does the fix itself.
+- Work of several developers on one repository, with an index, belongs to this recipe and not to
+  Kia Context, which holds context only. That part was written on 2027-01-01 (below).

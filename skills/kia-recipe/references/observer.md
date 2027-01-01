@@ -57,7 +57,7 @@ itself, the repository and the pull requests first:
   are closed with words and not with a fix.
 - **Waste:** the same files read again by every new agent; work done twice; a strong model on routine
   work; a milestone so large that the reviewers could not review its pull request properly.
-- **The documents:** kiacontext files that no longer say what the code does.
+- **The documents:** Kia Context files that no longer say what the code does.
 - **Upkeep:** the routine things that a focused builder leaves behind: dead code, checks that got
   slow, flaky tests, the size of what is shipped (for example the bundle of a web app), documents
   that fell behind. For each one the observer gives the evidence and one or two options for the fix.
@@ -102,13 +102,14 @@ THEN LOOK YOURSELF: `git log`, the branches, the pull requests and their comment
 LOOK FOR: the planner leaving the setup or going in a circle; lanes that touch the same files or
 decide the same thing in two ways; a blocker that is worked around and never removed; checks that are
 slow, flaky or skipped; reviews that find nothing or always the same; work done twice; a model that is
-too big or too small for its work; kiacontext files that are no longer true; upkeep that nobody does
+too big or too small for its work; Kia Context files that are no longer true; upkeep that nobody does
 (dead code, slow checks, flaky tests, the size of what is shipped, old documents), with one or two
 options for each fix.
 
 REPORT: at most five points, the most important first. For each: what you saw, the evidence, why it
 matters, one suggestion. Leave out a point that you cannot show. "Nothing to report" is a good answer.
 Say what you did not look at.
+Never copy a secret into your report: no key, no token, no password, no data of a customer.
 You may use any skill that is installed here and that helps you look.
 ```
 

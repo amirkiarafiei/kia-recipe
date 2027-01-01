@@ -8,7 +8,7 @@ context it makes them differently than you would. A good brief is the main prote
 
 1. **Six fields in every brief for work**: goal, decisions, scope, constraints, verification, output.
    The reviewer brief and the observer brief are fixed texts with their own fields.
-2. **Point at files; do not retell them.** Name the kiacontext files and sections to read. A retold
+2. **Point at files; do not retell them.** Name the Kia Context files and sections to read. A retold
    decision is a second copy, and the copy is the one that will be wrong.
 3. **Give the goal of the human, not only the task.** An agent that knows why can decide small things
    well.
@@ -17,7 +17,7 @@ context it makes them differently than you would. A good brief is the main prote
 6. **Say when to come back.** An agent with no return rule comes back too early, or never.
 7. **Test the brief.** If you could not do the work from this brief alone, it is not finished. If it
    needs many lines of "and remember that …", the work is not ready to be handed over: write those
-   decisions into kiacontext first, or build the milestone yourself.
+   decisions into Kia Context first, or build the milestone yourself.
 
 ## The executor brief
 
@@ -60,8 +60,8 @@ CONSTRAINTS
 
 VERIFICATION
 - The check command: <command>. It must pass.
-- The slow checks, such as end-to-end tests: <command>. Run them once, when the pull request is
-  ready, and not on every push.
+- The slow checks, such as end-to-end tests: <command>. Run them once: after the last review
+  round, on the final code, before you say "ready". Not on every push.
 - Each acceptance criterion of this milestone is shown by a test or a command whose output you put into
   the pull request.
 
@@ -72,9 +72,10 @@ THE PULL REQUEST
 - Then get it reviewed by reviewers with these personas: <persona names>. You may add one when the
   diff needs it.
   <Nested: start the reviewers yourself. Each one gets the reviewer brief in
-  <skill folder>/references/reviewers.md with its blanks filled in and nothing else changed, and
+  <skill folder>/references/reviewers.md with its blanks filled in and its rules kept as they are, and
   the text of its persona file from <skill folder>/references/personas/. A reviewer that runs things
-  gets its own copy of the pushed branch first.>
+  gets its own copy of the pushed branch first. What the reviewers need from the project: <the
+  paths of the documents for each persona; how to start the app>.>
   <Switchboard: end your turn with one line, "pull request #<n> is open, reviews wanted". I start
   the reviewers and wake you when the reviews are on the pull request.>
 - Answer every finding on the pull request: fixed (with the commit) or not taken (with the reason).
@@ -88,7 +89,7 @@ COME BACK ONLY WHEN
 
 WHAT YOU SEND BACK
 The pull request number, the state (ready, needs a decision, or stopped), the count of rounds, the
-decisions you made, the points that are open for the planner, what is not done, and anything in the
+decisions you made, the points that are open for the planner, the serious notes of the reviewers, what is not done, and anything in the
 recipe or in the project that cost you time.
 ```
 
