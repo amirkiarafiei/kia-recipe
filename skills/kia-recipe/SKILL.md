@@ -63,6 +63,16 @@ three levels and use that vendor's models.
 
 *Effort* is the setting for how much a model thinks before it answers. Not every tool has it.
 
+**An agent of another vendor.** The executor and the reviewers need not come from the planner's own
+tool. When the human asks for it, the planner starts an agent of another vendor from the command
+line, for example through a skill such as `antigravity-cli`, and gives it the same brief
+([references/briefs.md](references/briefs.md)). The setup names the tool and its model.
+
+**Skills.** Every agent in this recipe (the planner, an executor, a reviewer, the observer) may use
+any skill that the developer has installed and that fits its task, for example a skill for a
+security audit or for frontend design. The recipe names no skill and needs none, because each
+developer has a different set.
+
 ## Rule zero: the simplest strategy that works
 
 The best strategy is one agent that builds in a line, and other agents that check its work. More agents

@@ -109,6 +109,7 @@ options for each fix.
 REPORT: at most five points, the most important first. For each: what you saw, the evidence, why it
 matters, one suggestion. Leave out a point that you cannot show. "Nothing to report" is a good answer.
 Say what you did not look at.
+You may use any skill that is installed here and that helps you look.
 ```
 
 Start a new observer each time, so that its view is fresh. It finds the earlier reports on the index

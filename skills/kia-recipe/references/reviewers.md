@@ -28,11 +28,15 @@ Choose from what the milestone touches and from what it risks.
 
 ## The personas
 
-Each persona is one file in [personas/](personas/). The file is the system prompt.
+Each persona is one file in [personas/](personas/). The file is the system prompt. It is generic:
+it speaks of "the work", not of a pull request. So the planner can also use a persona for another
+review, for example of a plan, a document or a design: it then writes a short brief of its own that
+says what to review and where it is. What is special for a pull request is in the reviewer brief
+below.
 
 | Persona | Its question | Choose it when |
 |---|---|---|
-| [Product manager](personas/product-manager.md) | Does this do what the milestone says, no less and no more? | The milestone has many deliverables or criteria |
+| [Product manager](personas/product-manager.md) | Does this do what was asked, no less and no more? | The milestone has many deliverables or criteria |
 | [Systematic debugger](personas/systematic-debugger.md) | Does it really work when I run it? | Something can be run: a check, an app, a command |
 | [Bug hunter](personas/bug-hunter.md) | Where does this break? | New logic |
 | [Security engineer](personas/security-engineer.md) | How would I attack this? | Input from outside, sign-in, rights, secrets, a new dependency |
@@ -47,7 +51,7 @@ Each persona is one file in [personas/](personas/). The file is the system promp
 
 **A new persona.** When no persona fits, write one in the same form as the files in `personas/`: who
 it is, its one question, four to six things to look at, what to read first, what to run (if it runs
-things), and what it leaves to the others. Give its text to the reviewer of that pull request, and
+things), and what it leaves to others. Give its text to the reviewer of that pull request, and
 name it in your status comment on the index issue, so that it can be proposed for the next version of
 the recipe. Do not add a file to the skill yourself.
 
@@ -124,6 +128,9 @@ The setup names one of these ways.
   happens in each later round. The planner only connects the two sides here; it reads and judges
   nothing until the executor reports "ready".
 - **The planner is the executor** (solo): the planner starts the reviewers itself.
+- **A reviewer of another vendor** (when the human asks for it): it is started from the command line
+  with the same reviewer brief and one persona, and it posts on the pull request like every other
+  reviewer ([briefs.md](briefs.md)).
 - **A team of agents that can message each other** (where the tool has one, and the setup names it):
   the reviewers and the executor may also message directly. The findings and the answers still go on
   the pull request.
@@ -148,6 +155,7 @@ RULES
 - Each finding: severity (blocker, major, minor); file and line; what is wrong; the evidence (what you
   read or ran, and what came out); a proposed fix.
 - "No findings" is a good answer when it is true. Do not invent one to look useful.
+- You may use any skill that is installed here and that fits your direction.
 - Say in one line what you did not check.
 - Do not edit the code of the pull request. Do not commit or push. In your own copy you may change
   something to test it. Your only channel to the executor is the pull request.

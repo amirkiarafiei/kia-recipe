@@ -57,6 +57,13 @@ points replace parts of it.
 - Slow checks, such as end-to-end tests, run once for each pull request, before the merge, and not
   on every push.
 - Kia Context stays required. The README ends with a section on it.
+- The executor and the reviewers may be agents of another vendor when the human asks for it, started
+  from the command line with the same brief.
+- The persona files are generic: they speak of "the work", not of a pull request, so they can be
+  used for other reviews too. The UI/UX reviewer no longer checks the work against
+  `kia-context/specs/DESIGN.md`, so that a new design can be tried.
+- Every agent may use any skill that the developer has installed and that fits its task. The recipe
+  names no skill and needs none.
 - New pictures: the two modes, and the human and the agent between Kia Context and kia-recipe. The
   hierarchy picture shows one pull request for each milestone.
 

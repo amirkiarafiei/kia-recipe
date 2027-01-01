@@ -56,6 +56,7 @@ CONSTRAINTS
 - Commit and push your branch after each deliverable, so that the planner can see where you are.
 - Never change a test, a check or an acceptance criterion to make it pass.
 - <project rules that matter here: language, commit style, no secrets in the repository, …>
+- You may use any skill that is installed here and that fits the task.
 
 VERIFICATION
 - The check command: <command>. It must pass.
@@ -103,9 +104,13 @@ there.
 
 ## A brief for an agent of another vendor
 
-An agent in another tool (started from the command line, or in a terminal of its own) gets the same
-six fields in one message. It cannot read your tool's memory, so the "read first" list matters even
-more. Give it "report only, no edits" when you want a second opinion and not a change.
+When the human asks for it, an executor or a reviewer may be an agent of another vendor. Start it
+from the command line in its mode without a screen, with the skill for that tool if one is installed
+(for example `antigravity-cli`). It gets the same brief in one message: the six fields for an
+executor, or the reviewer brief with one persona for a reviewer. It cannot read your tool's memory,
+so the "read first" list matters even more. It works in the same way as every other agent: on the
+branch, through the pull request, with its report to the planner. Give it "report only, no edits"
+when you want a second opinion and not a change.
 
 ## The other briefs
 

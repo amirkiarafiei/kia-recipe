@@ -109,6 +109,8 @@ addition to the stops of the recipe.>
 - Hosting: <GitHub with `gh` | another host | no remote: the reviews are in a file on the branch, and
   the merge is a local merge after the planner's check>
 - How a subagent gets its model and its effort in this tool: <the fields or flags>
+- An agent of another vendor, if the human asked for one: <for which role, the tool, its model, and
+  the command or skill that starts it>
 
 ### What I need from you before the start
 | # | What | Needed for | State |
