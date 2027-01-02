@@ -88,6 +88,8 @@ COME BACK ONLY WHEN
    "open, for the planner": say "ready", with its number.
 2. You need a decision that you may not make: say exactly which, with the options you see.
 3. A circuit breaker applies, or three rounds did not close the findings: say what is open.
+4. <Only for a hard milestone, an early look: "the design is written, before any code" or "<the first
+   part> is pushed". End your turn there. A message does not reach you while you work.>
 
 WHAT YOU SEND BACK
 The pull request number, the state (ready, needs a decision, or stopped), the count of rounds, the

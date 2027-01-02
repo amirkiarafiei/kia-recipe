@@ -152,7 +152,10 @@ is done.
    - *Solo:* make a branch and work through all its deliverables with the loop of `PROGRESS.md`.
    - *Delegated:* write the brief ([references/briefs.md](references/briefs.md)) and start the
      executor. Then leave it alone. It comes back in three cases only: the pull request is ready, a
-     decision is needed that it may not make, or a stop of this recipe applies.
+     decision is needed that it may not make, or a stop of this recipe applies. For a hard part, such as
+     a new design or a defence against hostile input, the brief names an **early look** as a fourth case:
+     the executor ends its turn after the design, or after the first part, and you read it before the
+     rest is built on it.
 4. **Review rounds on the pull request.** The executor opens the pull request and gets it reviewed
    by the reviewers that you chose for it ([references/reviewers.md](references/reviewers.md)).
    The reviewers write on the pull request; the
