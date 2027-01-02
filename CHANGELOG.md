@@ -3,6 +3,14 @@
 Each version of the recipe is approved by the owner before it is made
 (`skills/kia-recipe/references/improving.md`).
 
+## Unreleased
+
+- **The observer helps the work to get better** (ordered by the owner on 2027-01-02, during train T1 of
+  the first project). Until now it looked for faults like an inspector. Now its first question is the
+  flow: where the time goes, what slows it down, which mistake came back, and whether the earlier
+  lessons helped. It looks a bit more often: after each milestone, and once inside a long one. It still
+  changes no file and reports only to the planner.
+
 ## 0.3.0 — 2027-01-01
 
 The first release. The recipe is still a prototype: it has not been used on a train yet.

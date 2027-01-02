@@ -88,7 +88,7 @@ same time: the folders each lane owns, what they share and where it is merged, t
 (references/reviewers.md).>
 
 ### Observer
-<When it looks: after the first merged milestone, then every <k> milestones; with several lanes, at
+<When it looks: after each merged milestone, and once inside a long one; with several lanes, also at
 each opened pull request. Where the transcripts of the agents can be read, or that they cannot.>
 
 ### Keeping the loop alive

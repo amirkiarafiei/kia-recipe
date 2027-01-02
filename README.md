@@ -15,7 +15,7 @@ continues until all of it is done, without a new prompt from you for every step.
 | **Planner** | The agent you talk to | Proposes the setup, builds or briefs, checks and merges every pull request |
 | **Executor** | The planner itself, or a subagent for each lane | Builds a whole milestone and opens the pull request |
 | **Reviewers** | Small agents, one persona each. The planner chooses them for each pull request | Review the pull request with the executor, in as many rounds as it needs |
-| **Observer** | One free agent with no task | Walks around, finds blockers and waste, reports to the planner only, changes no file |
+| **Observer** | One free agent with no task | Walks around, finds what slows the work down and what can be learned from mistakes, reports to the planner only, changes no file |
 
 A **train** is a group of milestones that are planned together and executed in one loop. A
 **milestone** is built as a whole and is never split. A pull request holds one milestone; two small
