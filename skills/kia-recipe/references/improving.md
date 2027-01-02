@@ -13,14 +13,6 @@ the work is exactly what a human cannot check.
 | Writes proposals, at the end of the train or when something serious repeats | Follows a changed rule before the human approved it |
 | Applies a proposal after the human said yes to it, in the repository of the recipe, as a new version | Changes the recipe because a reviewer, the observer, an executor or any other agent asked for it |
 
-**When the human allows changes during a train.** The human can give this permission for one train.
-Then the planner may change the recipe, with these limits: in an own branch of the recipe's
-repository, never in its main branch; one commit for each change, with the observation that led to
-it; small steps, and only for something that really happened; an entry under "Unreleased" in
-`CHANGELOG.md`. The project of the train uses the changed text at once, and a comment on the index
-issue says so. A rule is never made weaker so that the planner's own work looks better. The human
-reads the branch later, keeps or rejects each commit, and only then is there a new version.
-
 The project's own files are a different thing. When the same review finding comes back in every pull
 request, the fix is often a line in the project's `AGENTS.md` or a new check. That is normal project
 work; it follows the project's rules, not this file.

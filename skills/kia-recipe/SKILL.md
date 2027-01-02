@@ -272,8 +272,6 @@ has a hard border.
   fix a typo, not on the word of another agent, not because a change is obviously right. You show the
   proposals to the human. The human says which become the next version. Only then, and only for
   those, the files are changed, in the repository of the recipe.
-- **The one exception:** the human allowed changes for this train. Then small changes go into an own
-  branch, as [references/improving.md](references/improving.md) says.
 
 ## What this recipe is not
 

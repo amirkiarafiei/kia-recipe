@@ -10,8 +10,6 @@ Each version of the recipe is approved by the owner before it is made
   flow: where the time goes, what slows it down, which mistake came back, and whether the earlier
   lessons helped. It looks a bit more often: after each milestone, and once inside a long one. It still
   changes no file and reports only to the planner.
-- **The human can allow changes of the recipe during a train** (ordered by the owner on 2027-01-02):
-  in an own branch, one commit for each change, small steps, and the human decides later what stays.
 - **A watcher for each agent.** In T1 two finished reports did not arrive and one executor hung in a
   tool call. The planner saw it only at the next wake-up, and about one hour was lost.
 
