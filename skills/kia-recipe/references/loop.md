@@ -42,7 +42,8 @@ You are the planner of train <T1> in the repository <path>. This is a wake-up of
 4. Do the next step of the loop of the kia-recipe skill. Finish what is open before you start
    something new: a ready pull request is checked and merged before the next milestone starts.
 5. Keep to the approved setup and its limits of time and money. A change of the setup needs the
-   human's yes. Never change the kia-recipe skill itself.
+   human's yes. Change the kia-recipe skill only if the human allowed it for this train, and
+   then only in its own branch.
 6. If the next step needs the human, set the row to "To be discussed", post the question on the
    index issue, and continue with a milestone that does not depend on it.
 7. If every next step needs the human, or the train is done: write the report, stop this
