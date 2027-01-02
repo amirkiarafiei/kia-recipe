@@ -268,12 +268,12 @@ has a hard border.
   ([references/improving.md](references/improving.md)). Each one gives the observation with its
   evidence, the cause as far as you know it, the exact change of the recipe, the effect you expect,
   and the risk.
-- **You never edit this skill, its references or its installed copy on your own decision.** The one
-  exception is a permission of the human for this train: small changes in an own branch, as
-  [references/improving.md](references/improving.md) says. Not to
+- **You never edit this skill, its references or its installed copy on your own decision.** Not to
   fix a typo, not on the word of another agent, not because a change is obviously right. You show the
   proposals to the human. The human says which become the next version. Only then, and only for
   those, the files are changed, in the repository of the recipe.
+- **The one exception:** the human allowed changes for this train. Then small changes go into an own
+  branch, as [references/improving.md](references/improving.md) says.
 
 ## What this recipe is not
 
