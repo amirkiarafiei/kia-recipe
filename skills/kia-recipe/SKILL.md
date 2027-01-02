@@ -176,7 +176,9 @@ is done.
    - the Kia Context files on the branch are true for the new state: the deliverables that are done
      are ticked, and the specs say what the code now does.
 
-   Your approval is one comment on the pull request, "Planner check passed", and the merge. If one
+   Your approval is one comment on the pull request, "Planner check passed", with the commit that you
+   checked, and the merge of exactly that commit (on GitHub: `gh pr merge --match-head-commit <commit>`).
+   A commit that came later is not checked. If one
    point is false, send the pull request back to the same executor with the exact point.
 6. **Record.** Write the report of the milestone in `PROGRESS.md`; its deliverables were ticked on
    the branch, as the loop of `PROGRESS.md` says.

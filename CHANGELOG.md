@@ -22,6 +22,8 @@ Each version of the recipe is approved by the owner before it is made
   reviewers read code on which the slow tests could not start, and about one hour was lost.
 - **An early look at a hard part.** The brief can end the executor's turn after the design or after the
   first part. In T1 this found five blockers on paper, and one in the code that all tests had passed.
+- **The planner merges exactly the commit that it checked.** In T1 a later commit was merged once without
+  a check.
 
 ## 0.3.0 — 2027-01-01
 
