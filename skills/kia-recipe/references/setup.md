@@ -134,8 +134,8 @@ addition to the stops of the recipe.>
 
 ### Facts the loop reads
 - Check command: <the one command that runs the project's fast checks>
-- Slow checks: <the command for end-to-end tests and other slow checks. They run once for each pull
-  request, before the merge, and not on every push>
+- Slow checks: <the command for end-to-end tests and other slow checks. They run twice for each pull
+  request: before the first review round, and on the final commit>
 - Index issue: <#number, after the yes | with no GitHub: the local file that holds the same body>
 - The planner's own notes (the sessions that it started): <a local file that is not committed>
 - Folder of the installed skill: <path>

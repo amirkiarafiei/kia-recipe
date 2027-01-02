@@ -164,8 +164,9 @@ is done.
    true:
    - each acceptance criterion of each milestone in the pull request is shown with evidence there;
    - the project's check command passes on the head of the branch, run now and not taken on trust;
-   - the slow checks, such as end-to-end tests, pass. They run once for each pull request: after
-     the last review round, on the final code, and not on every push;
+   - the slow checks, such as end-to-end tests, pass on the final code. They run twice for each pull
+     request: by the executor before the first review round, and here on the final commit. Not on every
+     push;
    - each finding of severity blocker or major is closed, or it was left "open, for the planner" and
      you decide it now, with your reason written on the pull request;
    - the executor's list "decisions I made" holds nothing that the human must decide;

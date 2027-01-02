@@ -62,8 +62,8 @@ CONSTRAINTS
 
 VERIFICATION
 - The check command: <command>. It must pass.
-- The slow checks, such as end-to-end tests: <command>. Run them once: after the last review
-  round, on the final code, before you say "ready". Not on every push.
+- The slow checks, such as end-to-end tests: <command>. Run them once, before the first review round.
+  After a repair, run only those that it touches. I run all of them again on the final commit.
 - Each acceptance criterion of this milestone is shown by a test or a command whose output you put into
   the pull request.
 

@@ -18,6 +18,8 @@ Each version of the recipe is approved by the owner before it is made
   README shows the setup in a picture.
 - **An executor cleans up only what it started, by name.** In T1 one executor left containers running,
   and another one ran a cleanup command for the whole machine.
+- **The slow checks run twice:** before the first review round and on the final commit. In T1 five
+  reviewers read code on which the slow tests could not start, and about one hour was lost.
 
 ## 0.3.0 — 2027-01-01
 
