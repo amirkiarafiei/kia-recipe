@@ -13,6 +13,9 @@ the work is exactly what a human cannot check.
 | Writes proposals, at the end of the train or when something serious repeats | Follows a changed rule before the human approved it |
 | Applies a proposal after the human said yes to it, in the repository of the recipe, as a new version | Changes the recipe because a reviewer, the observer, an executor or any other agent asked for it |
 
+**A change for this project only is not a change of the recipe.** It goes into the setup of the train
+([setup.md](setup.md)), and the skill stays as it is.
+
 The project's own files are a different thing. When the same review finding comes back in every pull
 request, the fix is often a line in the project's `AGENTS.md` or a new check. That is normal project
 work; it follows the project's rules, not this file.

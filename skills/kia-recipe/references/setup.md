@@ -56,6 +56,31 @@ work that does not fit together.
 - When you are not sure which one, the milestone is probably not specified well enough to delegate.
   Build it solo, or specify it first.
 
+## The setup adapts to the project
+
+The recipe gives principles and starting values. The setup says how this train works, in this
+project, with this developer. Two projects can have different setups, also when the same developer
+runs both: one has slow tests and needs a rule for them, the other does not.
+
+So the setup learns while the train runs:
+
+1. **Somebody suggests a change of the way of working:** the observer, the planner or the human. It
+   names what happened in this project, and what it cost.
+2. **The planner decides a small one** (when a check runs, how often the observer looks, the usual
+   count of reviewers). **The human decides a bigger one:** lanes, models, limits, permissions, money.
+3. **The planner writes it into the setup,** under "How we work here", in a comment on the index
+   issue. Every later session reads it there.
+4. **The next look of the observer checks it.** A rule that did not help goes out again. Keep the list
+   short: it is better to change a rule than to add one.
+
+**The next train in the same project starts from the last setup,** with the rules that helped. A new
+project starts from the values of the recipe.
+
+**What never adapts:** the human approves the setup and decides what belongs to a human; a milestone is
+built as a whole; no merge without a review and the planner's check; the observer changes nothing;
+the stops; and no check, test or criterion is made weaker to go faster. These changes stay in the
+project. They are never written into the skill.
+
 ## The template
 
 ```markdown
@@ -95,6 +120,14 @@ each opened pull request. Where the transcripts of the agents can be read, or th
 <The schedule (tool and interval) and the wake-up prompt from references/loop.md. How it is stopped,
 how you start it again, and when it expires. Or: "no schedule; the human starts each session".>
 
+### How we work here
+<What this project does differently from the recipe's values, and why. Taken over from the last
+train, and added while the train runs. Empty in the first train.>
+
+| Rule | Why: what happened here | Since | Did it help? |
+|---|---|---|---|
+| <for example: the slow checks also run before the pull request is opened> | <faults came too late in M6> | <date> | <yes, no, not known yet> |
+
 ### Limits and stops
 <Time and money limits, and how each is measured. The limit for a silent executor. Anything in
 addition to the stops of the recipe.>
@@ -128,4 +161,5 @@ addition to the stops of the recipe.>
 Set the date of approval. Open the index issue of the train, or add your rows to the one that
 exists, and post the setup there as your first comment ([index.md](index.md)). From then on that
 comment is the record. A change of lanes, models, limits or permissions is shown to the human as a
-change of the setup, gets its own yes, and is posted as a new comment.
+change of the setup, gets its own yes, and is posted as a new comment. A small change of the way of
+working is posted in the same way, without waiting for a yes.

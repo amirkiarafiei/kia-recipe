@@ -28,7 +28,7 @@ You, the agent that reads this, are the **planner**.
 | **Lane** | A series of milestones that go in one direction, independent of the other lanes. A subagent carries a lane from start to end, or the planner itself, in its own folders. Most trains have no lane or one. Two or more lanes run at the same time only when that is earned. |
 | **Strategy** | One of the three ways to build: solo, one lane, several lanes. |
 | **Mode** | Single-developer or multi-developer: one developer works on the repository with agents, or several developers do, each with an own planner. |
-| **Setup** | The plan of a train: the order of the milestones, the strategy, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. |
+| **Setup** | The plan of a train: the order of the milestones, the strategy, the lanes, who builds, who reviews, when the observer looks, how the loop stays alive, when it stops. The human approves it before the train leaves. Each train has its own, and it adapts to the project while the train runs. |
 | **Round** | One pass of review on a pull request, and the executor's answer to it. |
 | **Persona** | The main direction of one reviewer: a short system prompt in its own file. A reviewer is an ordinary subagent with that prompt. |
 | **Index issue** | One issue on GitHub for each train. It holds the map of the train, the rules for working at the same time, and the comments through which the agents talk. The state of a train lives there, not in Kia Context. |
@@ -125,6 +125,11 @@ in the setup repeats in every milestone.
 
 A change of the setup during the train (another lane, a bigger model, a new permission) needs a new
 yes. The choice of reviewers for one pull request does not: it is yours.
+
+**The setup learns.** When the work in this project shows a better way, a small change of the way of
+working goes into the setup, and the next train starts from it. The principles of this recipe stay
+as they are. What may change, who decides it, and what never changes is in
+[references/setup.md](references/setup.md).
 
 **One quick milestone is not a train.** When the human plans a single milestone and tells you to
 build it now, that order is the yes. Write no setup document and open no index issue. Say in one

@@ -12,6 +12,10 @@ Each version of the recipe is approved by the owner before it is made
   changes no file and reports only to the planner.
 - **A watcher for each agent.** In T1 two finished reports did not arrive and one executor hung in a
   tool call. The planner saw it only at the next wake-up, and about one hour was lost.
+- **The setup adapts to the project** (the owner's idea, 2027-01-02). The recipe gives principles and
+  starting values. What a project learns about its own way of working goes into the setup of the
+  train, under "How we work here", and the next train starts from it. The skill stays as it is. The
+  README shows the setup in a picture.
 
 ## 0.3.0 — 2027-01-01
 

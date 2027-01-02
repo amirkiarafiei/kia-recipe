@@ -39,6 +39,18 @@ Ask your agent:
 
 It reads the project, proposes a setup on one screen, and waits for your yes. Then it runs the loop.
 
+## The setup
+
+![The human approves the setup, the setup starts the train, and what the observer learns adapts the setup](assets/setup.drawio.png)
+
+Each train has its own **setup**: which milestones, which strategy, who builds, how many reviewers,
+when the observer looks, and the limits. Your agent proposes it, and you approve it.
+
+The setup **adapts to your project**. The observer sees what slows the work down, and the planner
+writes what was learned into the setup. Small changes it makes alone; for bigger ones it asks you. The
+next train in the same project starts from there. The principles stay the same, and so does the
+installed skill ([setup.md](skills/kia-recipe/references/setup.md)).
+
 ## The loop
 
 ![The loop of kia-recipe](assets/loop.drawio.png)

@@ -102,7 +102,9 @@ evidence is left out.
 - **The planner decides the fix.** For a point about a lane, it tells the executor of that lane. Or
   it does the fix itself. This holds for an upkeep point as for every other point. The observer never
   fixes.
-- A point about the recipe itself goes into the list of proposals ([improving.md](improving.md));
+- A point about the way of working in this project goes into the setup, when the planner or the human
+  agrees ([setup.md](setup.md)). The next look checks whether it helped.
+- A point about the recipe itself, for every project, goes into the list of proposals ([improving.md](improving.md));
   the planner does not change the recipe because the observer said so.
 
 ## The observer brief
