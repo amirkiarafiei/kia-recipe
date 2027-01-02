@@ -87,7 +87,14 @@ setup, repeats a question, or reads the same file again and again.
 
 ## An executor that is silent
 
-The setup gives a limit. A starting value: two hours with no commit, no comment and no report. When a
+**Do not wait for the next wake-up to learn that an agent has finished or hangs.** A report can get
+lost, and a tool call can hang for ever. Where the tool can run a command in the background, start a
+small watcher together with each agent. It looks at the time of the last entry in the agent's
+transcript, and it ends when the turn of the agent is over or when nothing was written for about 12
+minutes. Its end wakes you. Then you look at the transcript before you do anything: a long test is
+not a hang.
+
+Without a watcher the setup gives a limit. A starting value: two hours with no commit, no comment and no report. When a
 milestone is "In progress" for longer than that with no sign:
 
 1. Look at the branch and the pull request. A new commit or comment is a sign: do nothing.
