@@ -24,6 +24,8 @@ Each version of the recipe is approved by the owner before it is made
   first part. In T1 this found five blockers on paper, and one in the code that all tests had passed.
 - **The planner merges exactly the commit that it checked.** In T1 a later commit was merged once without
   a check.
+- **How to tell a hang from a long wait.** A command that is open and has no running process hangs. In T1
+  three such commands cost about 90 minutes, and a watcher that looked only at the silence was wrong twice.
 
 ## 0.3.0 — 2027-01-01
 

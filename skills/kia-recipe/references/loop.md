@@ -91,7 +91,9 @@ lost, and a tool call can hang for ever. Where the tool can run a command in the
 small watcher together with each agent. It looks at the time of the last entry in the agent's
 transcript, and it ends when the turn of the agent is over or when nothing was written for about 12
 minutes. Its end wakes you. Then you look at the transcript before you do anything: a long test is
-not a hang.
+not a hang, and an executor that waits for its reviewers is not one either. A sure sign of a hang is a
+command that is open in the transcript and has no running process. Then stop the agent and wake it
+again with a message; it keeps its context.
 
 Without a watcher the setup gives a limit. A starting value: two hours with no commit, no comment and no report. When a
 milestone is "In progress" for longer than that with no sign:
