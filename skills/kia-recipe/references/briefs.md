@@ -55,6 +55,8 @@ CONSTRAINTS
   deliverable there, on your branch, when it is done.
 - Commit and push your branch after each deliverable, so that the planner can see where you are.
 - Never change a test, a check or an acceptance criterion to make it pass.
+- Clean up what you started, each thing by its name. Never run a command that cleans the whole machine
+  (for example `docker volume prune`): other projects run there.
 - <project rules that matter here: language, commit style, no secrets in the repository, …>
 - You may use any skill that is installed here and that fits the task.
 

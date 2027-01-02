@@ -16,6 +16,8 @@ Each version of the recipe is approved by the owner before it is made
   starting values. What a project learns about its own way of working goes into the setup of the
   train, under "How we work here", and the next train starts from it. The skill stays as it is. The
   README shows the setup in a picture.
+- **An executor cleans up only what it started, by name.** In T1 one executor left containers running,
+  and another one ran a cleanup command for the whole machine.
 
 ## 0.3.0 — 2027-01-01
 
